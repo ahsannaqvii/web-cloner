@@ -3,7 +3,7 @@ import { Cursor } from "@/components/sites/cuberto/Cursor";
 import { Footer, Outro } from "@/components/sites/cuberto/Footer";
 import { Navbar } from "@/components/sites/cuberto/Navbar";
 import { Projects } from "@/components/sites/cuberto/projects/Projects";
-import { SmoothScroll } from "@/components/sites/infeniti/SmoothScroll";
+import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "Our projects | Cuberto",

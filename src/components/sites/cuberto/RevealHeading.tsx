@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import s from "./ui.module.css";
+import s from "./effects.module.css";
 
 /** Splits a heading into words that rise into place when it enters the viewport (Cuberto header reveal). */
 export function RevealHeading({

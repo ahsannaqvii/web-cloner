@@ -39,7 +39,7 @@ export function afterUncover(start: () => void | (() => void)) {
 /**
  * Cuberto's "Loader" page transition. Clicking a link to another local page dims the page and grows
  * a white panel up from the bottom; the route changes underneath, then the panel fades away and
- * the new page's entrance animations play. Lives in the /cuberto layout so it survives navigation.
+ * the new page's entrance animations play. Lives in the root layout so it survives navigation.
  */
 export function PageTransition() {
   const router = useRouter();
@@ -55,7 +55,8 @@ export function PageTransition() {
       const a = (e.target as Element | null)?.closest?.("a");
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
       const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || !url.pathname.startsWith("/cuberto")) return;
+      // Same-site page links only (not Next.js assets or files like /sites/.../x.pdf).
+      if (url.origin !== location.origin || url.pathname.startsWith("/_next") || /\.\w+$/.test(url.pathname)) return;
       if (url.pathname === location.pathname) return; // same page (e.g. #hash): let it be
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       e.preventDefault();

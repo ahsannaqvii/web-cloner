@@ -1,4 +1,4 @@
-import { RevealHeading } from "../infeniti/RevealHeading";
+import { RevealHeading } from "./RevealHeading";
 import { CtaButton, Container } from "./ui";
 import s from "./Top.module.css";
 

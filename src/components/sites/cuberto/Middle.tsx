@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { RevealHeading } from "../infeniti/RevealHeading";
+import { RevealHeading } from "./RevealHeading";
 import { ROUTES, logos, testimonials, workColumns } from "./content";
 import { SplitReveal } from "./SplitReveal";
 import { Container, CtaButton, SmartLink } from "./ui";

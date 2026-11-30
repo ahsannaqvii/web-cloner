@@ -2,10 +2,10 @@ export const ORIGIN = "https://cuberto.com";
 
 /** cuberto.com paths that have a local clone; every other link goes to the live site. */
 export const ROUTES = {
-  home: "/cuberto",
-  about: "/cuberto/about",
-  projects: "/cuberto/projects",
-  services: "/cuberto/services",
+  home: "/",
+  about: "/about",
+  projects: "/projects",
+  services: "/services",
 } as const;
 const A = "/sites/cuberto";
 

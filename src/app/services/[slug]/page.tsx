@@ -4,7 +4,7 @@ import { Cursor } from "@/components/sites/cuberto/Cursor";
 import { Navbar } from "@/components/sites/cuberto/Navbar";
 import { ServicePage } from "@/components/sites/cuberto/services/ServicePage";
 import { getService, services } from "@/components/sites/cuberto/services/content";
-import { SmoothScroll } from "@/components/sites/infeniti/SmoothScroll";
+import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
 
 type Props = { params: Promise<{ slug: string }> };
 

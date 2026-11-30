@@ -1,4 +1,4 @@
-import { RevealHeading } from "../infeniti/RevealHeading";
+import { RevealHeading } from "./RevealHeading";
 import { ORIGIN, footerNav, socials } from "./content";
 import { Container, CtaButton, Roll, RoundButton, SmartLink } from "./ui";
 import s from "./Footer.module.css";

@@ -1,0 +1,63 @@
+/* Word-reveal heading and elastic divider (shared by RevealHeading and Divider). */
+
+/* ---------- Word reveal heading ---------- */
+.word {
+  display: inline-block;
+  overflow: clip;
+  margin: -0.2em;
+  vertical-align: top;
+}
+
+.word > span {
+  display: inline-block;
+  padding: 0.2em;
+  transform: translateY(110%);
+  transition: transform 1.2s var(--ease-out-expo);
+  transition-delay: calc(var(--i) * 0.06s);
+}
+
+.revealed .word > span {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word > span {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Elastic divider ---------- */
+.divider {
+  position: relative;
+  height: 1px;
+}
+
+@media (pointer: fine) {
+  .divider::before {
+    content: "";
+    position: absolute;
+    top: -1rem;
+    left: 0;
+    right: 0;
+    display: block;
+    height: 2rem;
+  }
+}
+
+.divider svg {
+  position: absolute;
+  top: -99px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.divider path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1px;
+}

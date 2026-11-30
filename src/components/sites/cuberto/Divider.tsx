@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-import s from "./ui.module.css";
+import s from "./effects.module.css";
 
 /**
  * 1px line that bends toward the pointer while hovered and springs back on leave

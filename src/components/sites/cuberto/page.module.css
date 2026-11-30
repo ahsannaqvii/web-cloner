@@ -1,4 +1,4 @@
-/* Scopes Cuberto's palette and type to the /cuberto route. */
+/* Site-wide palette and type (wraps every page in the root layout). */
 .page {
   --c-black: #000;
   --c-white: #fff;

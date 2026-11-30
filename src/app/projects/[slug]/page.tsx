@@ -4,7 +4,7 @@ import { CaseStudy } from "@/components/sites/cuberto/cases/CaseStudy";
 import { cases, getCase } from "@/components/sites/cuberto/cases/content";
 import { Cursor } from "@/components/sites/cuberto/Cursor";
 import { Navbar } from "@/components/sites/cuberto/Navbar";
-import { SmoothScroll } from "@/components/sites/infeniti/SmoothScroll";
+import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
 
 type Props = { params: Promise<{ slug: string }> };
 

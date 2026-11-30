@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { Divider } from "../../infeniti/Divider";
+import { Divider } from "../Divider";
 import { InView } from "../InView";
 import { SplitReveal } from "../SplitReveal";
 import { Container } from "../ui";

@@ -1,22 +1,22 @@
-import { Closing } from "@/components/sites/infeniti/Closing";
-import { Cursor } from "@/components/sites/infeniti/Cursor";
-import { Features } from "@/components/sites/infeniti/Features";
-import { Intro } from "@/components/sites/infeniti/Intro";
-import { Navbar } from "@/components/sites/infeniti/Navbar";
-import { Showcase } from "@/components/sites/infeniti/Showcase";
-import { SmoothScroll } from "@/components/sites/infeniti/SmoothScroll";
+import { Bottom } from "@/components/sites/cuberto/Bottom";
+import { Cursor } from "@/components/sites/cuberto/Cursor";
+import { Features } from "@/components/sites/cuberto/Features";
+import { Middle } from "@/components/sites/cuberto/Middle";
+import { Navbar } from "@/components/sites/cuberto/Navbar";
+import { Top } from "@/components/sites/cuberto/Top";
+import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
 
-export default function Home() {
+export default function CubertoHome() {
   return (
     <>
       <SmoothScroll />
       <Cursor />
       <Navbar />
       <main>
-        <Intro />
+        <Top />
         <Features />
-        <Showcase />
-        <Closing />
+        <Middle />
+        <Bottom />
       </main>
     </>
   );

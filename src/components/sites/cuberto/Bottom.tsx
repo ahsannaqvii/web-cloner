@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
-import { Divider } from "../infeniti/Divider";
-import { RevealHeading } from "../infeniti/RevealHeading";
+import { Divider } from "./Divider";
+import { RevealHeading } from "./RevealHeading";
 import { ORIGIN, faqs, posts } from "./content";
 import { Footer, Outro } from "./Footer";
 import { Container, CtaButton } from "./ui";

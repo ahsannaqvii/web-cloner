@@ -2,15 +2,17 @@
 
 | Source | Local | Files |
 |---|---|---|
-| https://cuberto.com/ | `/cuberto` | `src/app/cuberto/page.tsx`, `src/components/sites/cuberto/*` |
-| https://cuberto.com/about/ | `/cuberto/about` | `src/app/cuberto/about/page.tsx`, `src/components/sites/cuberto/about/*` |
-| https://cuberto.com/projects/ | `/cuberto/projects` | `src/app/cuberto/projects/page.tsx`, `src/components/sites/cuberto/projects/*` |
-| https://cuberto.com/projects/<slug>/ (22 case studies) | `/cuberto/projects/<slug>` | `src/app/cuberto/projects/[slug]/page.tsx`, `src/components/sites/cuberto/cases/*` |
-| https://cuberto.com/services/<slug>/ (product-design, web-design-development, ux-ui-design, creative-development) | `/cuberto/services/<slug>` | `src/app/cuberto/services/[slug]/page.tsx`, `src/components/sites/cuberto/services/*` |
+| https://cuberto.com/ | `/` | `src/app/page.tsx`, `src/components/sites/cuberto/*` |
+| https://cuberto.com/about/ | `/about` | `src/app/about/page.tsx`, `src/components/sites/cuberto/about/*` |
+| https://cuberto.com/projects/ | `/projects` | `src/app/projects/page.tsx`, `src/components/sites/cuberto/projects/*` |
+| https://cuberto.com/projects/<slug>/ (22 case studies) | `/projects/<slug>` | `src/app/projects/[slug]/page.tsx`, `src/components/sites/cuberto/cases/*` |
+| https://cuberto.com/services/<slug>/ (product-design, web-design-development, ux-ui-design, creative-development) | `/services/<slug>` | `src/app/services/[slug]/page.tsx`, `src/components/sites/cuberto/services/*` |
 
-`/` stays the Infeniti homepage. This clone is a local reference, and its pages set `noindex`.
+The clone is the whole site, served from the root. The earlier Infeniti homepage was removed on 2026-11-30 and is still in the git history. Pages set `noindex`.
 
-Shared between both pages (`src/components/sites/cuberto/`):
+The root layout (`src/app/layout.tsx`) loads Suisse Intl, sets the metadata, wraps every page in `page.module.css` and mounts the page transition.
+
+Shared across pages (`src/components/sites/cuberto/`):
 - Navbar: marks the current page with an underline.
 - Cursor: includes a `data-cursor="next"` long-arrow mode.
 - `Footer.tsx`: the Outro section and the footer.
@@ -48,7 +50,7 @@ No dummy content was needed.
 
 **Licensing:** Suisse Intl and all media belong to Cuberto. They are fine for local study but must not be deployed or published.
 
-## Service pages (`/cuberto/services/<slug>`)
+## Service pages (`/services/<slug>`)
 
 The four pages share one template:
 1. Intro
@@ -110,10 +112,10 @@ Verified (2026-11-25):
 
 ## Page transition
 
-`PageTransition.tsx` reproduces the source's `.Loader`. It is mounted in `src/app/cuberto/layout.tsx`, so it persists across `/cuberto` routes.
+`PageTransition.tsx` reproduces the source's `.Loader`. It is mounted in `src/app/layout.tsx`, so it persists across `/` routes.
 
 How it works:
-1. Clicking a link to another `/cuberto` page (no new tab, no modifier keys, a different path) is intercepted before next/link handles it.
+1. Clicking a link to another `/` page (no new tab, no modifier keys, a different path) is intercepted before next/link handles it.
 2. A 30% black backdrop fades in (0.5s) while a white panel grows up from the bottom: scaleY 0→1, 0.7s, power4.inOut.
 3. The route changes under the panel, and the page scrolls to the top.
 4. The backdrop drops at once and the panel fades out over 0.4s.
@@ -127,7 +129,7 @@ Verified (2026-11-25):
 - Cards, the reel, the logo, the navbar and the footer all transition.
 - The production build passes.
 
-## Case studies (`/cuberto/projects/<slug>`)
+## Case studies (`/projects/<slug>`)
 
 All 22 case studies use the same section components: Tophead, Preview, Overview, Splitshow, Feedback (13 of them) and Nextcase. So they are built as one data-driven page rather than 22 hand-written ones.
 
@@ -179,7 +181,7 @@ Verified (2026-11-25):
 - At 1440×900 and 375×812, every measured position matches the source (8,622px and 12,196px total).
 - The Branding filter shows the same 6 projects and the same 3,726px height as the source.
 - All 22 cards reveal on a wheel scroll.
-- These links reach `/cuberto/projects` at the top of the page: navbar Projects, the homepage's "View all projects" button, and footer Projects on the About page.
+- These links reach `/projects` at the top of the page: navbar Projects, the homepage's "View all projects" button, and footer Projects on the About page.
 
 Also fixed while building this: scroll reveals now also count elements already scrolled past, matching ScrollTrigger. Before this, reloading mid-page left content above the viewport hidden on both the About and Projects pages.
 
@@ -236,8 +238,8 @@ Interactions tested with real input:
 - The carousel can be dragged both ways and loops at each end.
 - Clicking a quote advances the carousel.
 - The cursor switches to the arrow over a quote.
-- These links reach `/cuberto/about` at the top of the page: navbar About on desktop, mobile menu About, and footer About from the bottom of the homepage.
-- The logo goes back to `/cuberto`.
+- These links reach `/about` at the top of the page: navbar About on desktop, mobile menu About, and footer About from the bottom of the homepage.
+- The logo goes back to `/`.
 
 There is no horizontal overflow at either width. Homepage geometry still matches the source to within 7px after the shared refactor.
 
