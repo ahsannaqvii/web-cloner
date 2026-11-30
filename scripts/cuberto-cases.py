@@ -103,7 +103,7 @@ def inline(n):
                 out.append(t)
         elif c.tag == "br":
             out.append({"br": "desktop" if "-gxs" in c.cls else "always"})
-        elif c.tag in ("a", "strong", "b", "em", "span"):
+        elif c.tag in ("a", "strong", "b", "em", "span", "small"):
             node = {"tag": c.tag, "children": inline(c)}
             if c.tag == "a":
                 node["href"] = c.attrs.get("href")

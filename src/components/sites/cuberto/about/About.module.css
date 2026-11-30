@@ -146,6 +146,17 @@
   margin-top: 0;
 }
 
+/* Same bottom spacing, but the next section keeps its own top margin (service pages). */
+.noGridKeep {
+  margin-bottom: 4rem;
+}
+
+@media (width >= 768px) {
+  .noGridKeep {
+    margin-bottom: 12rem;
+  }
+}
+
 @media (width >= 768px) {
   .noGrid {
     margin-bottom: 12rem;

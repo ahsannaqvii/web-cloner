@@ -6,6 +6,7 @@
 | https://cuberto.com/about/ | `/cuberto/about` | `src/app/cuberto/about/page.tsx`, `src/components/sites/cuberto/about/*` |
 | https://cuberto.com/projects/ | `/cuberto/projects` | `src/app/cuberto/projects/page.tsx`, `src/components/sites/cuberto/projects/*` |
 | https://cuberto.com/projects/<slug>/ (22 case studies) | `/cuberto/projects/<slug>` | `src/app/cuberto/projects/[slug]/page.tsx`, `src/components/sites/cuberto/cases/*` |
+| https://cuberto.com/services/<slug>/ (product-design, web-design-development, ux-ui-design, creative-development) | `/cuberto/services/<slug>` | `src/app/cuberto/services/[slug]/page.tsx`, `src/components/sites/cuberto/services/*` |
 
 `/` stays the Infeniti homepage. This clone is a local reference, and its pages set `noindex`.
 
@@ -46,6 +47,66 @@ Every asset was downloaded from cuberto.com.
 No dummy content was needed.
 
 **Licensing:** Suisse Intl and all media belong to Cuberto. They are fine for local study but must not be deployed or published.
+
+## Service pages (`/cuberto/services/<slug>`)
+
+The four pages share one template:
+1. Intro
+2. Bento
+3. Overview: tiles, on three of the four pages
+4. Logo reel
+5. Stacked "Selected work"
+6. Quick contact form
+7. Feature list
+8. Overview timelines (three pages)
+9. Summary list
+10. "Why Cuberto" tiles
+11. Testimonials
+12. FAQ
+13. Outro
+
+Brand Identity (`/services/brand-identity/`) was not requested, and its links still go to cuberto.com.
+
+How the pages are built:
+- `scripts/cuberto-services.py` parses the pages into `services/services.json` and, with `--download`, saves their 57 images (1.5 MB) to `public/sites/cuberto/services/`.
+- `services/ServicePage.tsx` renders the data.
+
+Homepage components reused, now configurable:
+- `Features`: optional header and items.
+- `LogoReel` and `Testimonials`, now exported from `Middle.tsx`.
+- `Faq`, now exported from `Bottom.tsx`.
+- `Outro`: custom heading and text.
+
+Other reused parts:
+- From the About page: `SummaryList` (`about/parts.tsx`).
+- From the case studies: `Overview`, now with tile icons, titles, `-lg`, `<small>`, descriptions and the note.
+
+New sections:
+- **Intro:** black, background image fading in, title, text and a Get in touch button.
+- **Bento:** a 3-column grid; tiles scale from 0.8 with a 0.2s stagger.
+- **Stacked:** cards stick at 15vh on desktop. Each card except the last scales 1→0.9 and its box fades 1→0.5, from when its natural top reaches 15% of the viewport until its natural bottom leaves the top. The header fades over 15vh once it sticks. Sampled values match the source to three decimals.
+- **QuickContact:** underline inputs with the source's wave mask, a required marker, attachments with the 25 MB / 10-file limits, and Submit enabled only when the form is valid.
+  - The source posts to Cuberto's API with reCAPTCHA. This copy sends nothing; submitting opens the source-style message overlay saying the form isn't connected and offering email.
+
+Shared changes made along the way:
+- **Navbar:**
+  - `inverse` mode: white logo, links and button over the dark intro, on desktop until the bar becomes fixed.
+  - "Services" is underlined on service pages.
+  - The dropdown navigates in place.
+- **Features:**
+  - The first card is rendered open.
+  - On phones, cards toggle on tap, as in the source's current script; this applies to the homepage too.
+  - On desktop, later cards open with the scroll inside a list kept at its expanded height.
+- **Testimonials:** with fewer than four cards, the section gets 10rem of bottom padding.
+- **Grid-less overviews:** on service pages, one placed before the logo reel keeps that reel's top margin, as on the source.
+- **Homepage links:** the logo links and homepage cards now go to the local case studies.
+
+Verified (2026-11-25):
+- Section tops and heights on all four pages were compared at 1440×900 and 375×812. They match within 4px on desktop and 3px on phones.
+- Visual comparisons: the intro with the inverse navbar, bento, stacked mid-scrub, form, timelines with note, and the capability tiles with descriptions.
+- With real input: the form's validity gating, the overlay opening and closing (with no network request), phone feature tapping, and dropdown and Explore navigation with the transition.
+- The homepage still matches the live site within 7px.
+- The production build passes, with 33 static pages.
 
 ## Page transition
 

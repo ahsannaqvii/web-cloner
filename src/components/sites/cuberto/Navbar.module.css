@@ -518,3 +518,16 @@
     font-size: 1.6rem !important;
   }
 }
+
+/* Inverse header over a dark first section (service pages), desktop and not yet fixed. */
+@media (width >= 768px) {
+  .inverse:not(.fixed) .logo,
+  .inverse:not(.fixed) .navs {
+    color: #fff;
+  }
+
+  .inverse:not(.fixed) .action {
+    color: #000 !important;
+    background: #fff !important;
+  }
+}

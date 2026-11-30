@@ -67,6 +67,37 @@ const tiles = [
   },
 ];
 
+/** FaqSection (inverse, rounded fill): an accordion of questions separated by elastic dividers. */
+export function Faq({ header = "FAQ", items }: { header?: string; items: { q: string; a: string[] }[] }) {
+  return (
+    <section className={cn(s.dark, s.faq)}>
+      <div className={s.fill} aria-hidden />
+      <Container size="lg" className={s.inner}>
+        <RevealHeading className={s.header} text={header} />
+        {items.map((f) => (
+          <div key={f.q}>
+            <Divider className={s.faqDivider} />
+            <details className={s.item}>
+              <summary className={s.toggle}>
+                <span>{f.q}</span>
+                <span className={s.arr} aria-hidden />
+              </summary>
+              <div className={s.itemContent}>
+                <div className={s.itemText}>
+                  {f.a.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+              </div>
+            </details>
+          </div>
+        ))}
+        <Divider className={s.faqDivider} />
+      </Container>
+    </section>
+  );
+}
+
 /** "Why Cuberto" tiles, Insights, FAQ, then the shared OutroSection and Footer. */
 export function Bottom() {
   return (
@@ -134,31 +165,7 @@ export function Bottom() {
         </Container>
       </section>
 
-      <section className={cn(s.dark, s.faq)}>
-        <div className={s.fill} aria-hidden />
-        <Container size="lg" className={s.inner}>
-          <RevealHeading className={s.header} text="FAQ" />
-          {faqs.map((f) => (
-            <div key={f.q}>
-              <Divider className={s.faqDivider} />
-              <details className={s.item}>
-                <summary className={s.toggle}>
-                  <span>{f.q}</span>
-                  <span className={s.arr} aria-hidden />
-                </summary>
-                <div className={s.itemContent}>
-                  <div className={s.itemText}>
-                    {f.a.map((p, i) => (
-                      <p key={i}>{p}</p>
-                    ))}
-                  </div>
-                </div>
-              </details>
-            </div>
-          ))}
-          <Divider className={s.faqDivider} />
-        </Container>
-      </section>
+      <Faq items={faqs} />
 
       <Outro />
       <Footer />

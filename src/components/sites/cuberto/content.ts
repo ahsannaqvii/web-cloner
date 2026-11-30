@@ -1,15 +1,20 @@
 export const ORIGIN = "https://cuberto.com";
 
 /** cuberto.com paths that have a local clone; every other link goes to the live site. */
-export const ROUTES = { home: "/cuberto", about: "/cuberto/about", projects: "/cuberto/projects" } as const;
+export const ROUTES = {
+  home: "/cuberto",
+  about: "/cuberto/about",
+  projects: "/cuberto/projects",
+  services: "/cuberto/services",
+} as const;
 const A = "/sites/cuberto";
 
 export const services = [
-  { title: "Digital Product Design", href: `${ORIGIN}/services/product-design/` },
-  { title: "Web Design & Development", href: `${ORIGIN}/services/web-design-development/` },
-  { title: "UX Research & UI Design", href: `${ORIGIN}/services/ux-ui-design/` },
+  { title: "Digital Product Design", href: `${ROUTES.services}/product-design` },
+  { title: "Web Design & Development", href: `${ROUTES.services}/web-design-development` },
+  { title: "UX Research & UI Design", href: `${ROUTES.services}/ux-ui-design` },
   { title: "Brand Identity", href: `${ORIGIN}/services/brand-identity/` },
-  { title: "Creative Development", href: `${ORIGIN}/services/creative-development/` },
+  { title: "Creative Development", href: `${ROUTES.services}/creative-development` },
 ];
 
 export const navLinks = [
@@ -57,7 +62,7 @@ export const logos = [
 ].map((name) => ({
   name,
   src: `${A}/logos/${name}.svg`,
-  href: ["cisco", "sca", "puntopago", "flipaclip"].includes(name) ? `${ORIGIN}/projects/${name}/` : undefined,
+  href: ["cisco", "sca", "puntopago", "flipaclip"].includes(name) ? `${ROUTES.projects}/${name}` : undefined,
 }));
 
 type Project = { slug: string; caption: string; sm?: boolean; ext?: string };

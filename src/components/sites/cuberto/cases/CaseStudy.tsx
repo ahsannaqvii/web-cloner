@@ -102,10 +102,11 @@ function PreviewBlock({ p, first }: { p: PreviewSection; first: boolean }) {
   );
 }
 
-function Overview({ o }: { o: OverviewSection }) {
+/** OverviewSection: optional header, divider, caption + text grid, links, tiles and note. */
+export function Overview({ o }: { o: OverviewSection }) {
   const hasGrid = Boolean(o.caption || o.text);
   return (
-    <section className={cn(a.overview, !hasGrid && a.noGrid)} id={o.id}>
+    <section className={cn(a.overview, !hasGrid && (o.keepNextMargin ? a.noGridKeep : a.noGrid))} id={o.id}>
       <Container size="lg">
         {o.header && <Header className={a.header}>{renderInline(o.header)}</Header>}
         {o.divider && <DrawDivider className={a.divider} />}
@@ -156,17 +157,39 @@ function Overview({ o }: { o: OverviewSection }) {
             {o.tiles.map((t, i) => (
               <div
                 key={i}
-                className={cn(s.tile, t.highlighted && s.tileHighlighted)}
+                className={cn(
+                  s.tile,
+                  t.highlighted && s.tileHighlighted,
+                  t.lg && s.tileLg,
+                  t.description && s.tileTop,
+                )}
                 style={{ "--i": i } as CSSProperties}
               >
-                <div className={s.tileCaption}>
-                  <h3>{t.caption}</h3>
-                </div>
+                {(t.caption || t.icon || t.title) && (
+                  <div className={s.tileHead}>
+                    {t.icon && (
+                      // Line icons come verbatim from the source markup (trusted, generated data).
+                      <div className={s.tileIcon} dangerouslySetInnerHTML={{ __html: t.icon }} />
+                    )}
+                    {t.caption && (
+                      <div className={s.tileCaption}>
+                        <h3>{t.caption}</h3>
+                      </div>
+                    )}
+                    {t.title && (
+                      <div className={s.tileTitle}>
+                        <h3>{t.title}</h3>
+                      </div>
+                    )}
+                  </div>
+                )}
                 <div className={s.tileText}>{renderBlocks(t.text)}</div>
+                {t.description && <div className={s.tileDescription}>{renderBlocks(t.description)}</div>}
               </div>
             ))}
           </InView>
         )}
+        {o.note && <SplitReveal className={s.note}>{renderBlocks(o.note)}</SplitReveal>}
       </Container>
     </section>
   );

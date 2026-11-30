@@ -8,7 +8,7 @@ import { benefits, counters, feedback, media, partners, splitshows } from "./con
 import { FeedbackCarousel } from "./FeedbackCarousel";
 import { BenefitIcon } from "./icons";
 import { Parallax } from "./Parallax";
-import { Br, Caption, DrawDivider, Header, Preview } from "./parts";
+import { Br, Caption, DrawDivider, Header, Preview, SummaryList } from "./parts";
 import s from "./About.module.css";
 
 function Splitshow({ pair }: { pair: (typeof splitshows)[number] }) {
@@ -201,39 +201,23 @@ export function About() {
 
       <Splitshow pair={splitshows[1]} />
 
-      <section className={cn(s.summary, s.summaryFill, s.inverse)} id="benefits">
-        <div className={cn(s.fill, s.fillJoined)} aria-hidden />
-        <div className={s.summaryContent}>
-          <Container size="lg">
-            <Header className={s.summaryHeader} stagger={0.2}>
-              Benefits of
-              <Br /> working with us
-            </Header>
-            {benefits.map((b) => (
-              <div key={b.title}>
-                <DrawDivider className={s.summaryDivider} />
-                <div className={s.summaryGrid}>
-                  <div className={s.summaryLeft}>
-                    <div className={cn(s.icon, s[b.motion])}>
-                      <BenefitIcon name={b.icon} />
-                    </div>
-                  </div>
-                  <div className={s.summaryRight}>
-                    <div className={s.info}>
-                      <div className={cn(s.summaryCaption, s.offset)}>
-                        <h3>{b.title}</h3>
-                      </div>
-                      <SplitReveal className={s.summaryText}>
-                        <p>{b.text}</p>
-                      </SplitReveal>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </Container>
-        </div>
-      </section>
+      <SummaryList
+        id="benefits"
+        variant="inverseFill"
+        header={
+          <>
+            Benefits of
+            <Br /> working with us
+          </>
+        }
+        items={benefits.map((b) => ({
+          key: b.title,
+          icon: <BenefitIcon name={b.icon} />,
+          motion: b.motion,
+          title: b.title,
+          text: <p>{b.text}</p>,
+        }))}
+      />
 
       <section className={cn(s.summary, s.summaryFill)} id="history">
         <div className={s.fill} aria-hidden />

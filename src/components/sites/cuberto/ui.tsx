@@ -27,6 +27,8 @@ export function SmartLink({ href, ...props }: Omit<ComponentProps<"a">, "href"> 
 
 export function CtaButton({
   href,
+  submit,
+  disabled,
   children,
   fill = false,
   inverse = false,
@@ -35,7 +37,10 @@ export function CtaButton({
   iconAfter = false,
   className,
 }: {
-  href: string;
+  /** Link target; omit and pass `submit` to render a form submit button instead. */
+  href?: string;
+  submit?: boolean;
+  disabled?: boolean;
   /** One label, or several that roll independently (e.g. "5.0", "Google"). */
   children: string | string[];
   fill?: boolean;
@@ -47,8 +52,9 @@ export function CtaButton({
   className?: string;
 }) {
   const labels = typeof children === "string" ? [children] : children;
-  return (
-    <SmartLink href={href} className={cn(s.cta, fill && s.fill, inverse && s.inverse, size && s[size], className)}>
+  const cls = cn(s.cta, fill && s.fill, inverse && s.inverse, size && s[size], className);
+  const inner = (
+    <>
       {!fill && <span className={s.border} aria-hidden />}
       <span className={s.ripple} aria-hidden>
         <span />
@@ -66,6 +72,17 @@ export function CtaButton({
           {icon}
         </span>
       )}
+    </>
+  );
+  if (submit || href === undefined)
+    return (
+      <button type={submit ? "submit" : "button"} disabled={disabled} className={cls}>
+        {inner}
+      </button>
+    );
+  return (
+    <SmartLink href={href} className={cls}>
+      {inner}
     </SmartLink>
   );
 }

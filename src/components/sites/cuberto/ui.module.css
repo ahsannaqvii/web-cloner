@@ -73,6 +73,19 @@
   }
 }
 
+/* Button variant (form submit): reset native styles; disabled as on the source. */
+:where(button.cta) {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cta:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  touch-action: none;
+}
+
 @media (pointer: fine) {
   .cta:hover {
     transform: scaleX(1.02);

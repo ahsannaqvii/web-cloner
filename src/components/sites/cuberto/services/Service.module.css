@@ -1,0 +1,866 @@
+/* cuberto.com/services/<slug>: Intro, Bento, Stacked and QuickContact sections plus the form and
+   message overlay. Values come from the source's component stylesheets. */
+
+/* ---------- IntroSection ---------- */
+.intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  min-height: 69.2rem;
+  color: #fff;
+  background: #000;
+}
+
+@media (width >= 768px) {
+  .intro {
+    justify-content: start;
+    height: auto;
+    min-height: auto;
+    padding: 24rem 0 15rem;
+  }
+}
+
+.introBg {
+  position: absolute;
+  inset: 0;
+  /* Fades in (2s) with the page enter. */
+  opacity: 0;
+  transition: opacity 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.introBgShown {
+  opacity: 1;
+}
+
+.introBg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+@media (width >= 768px) {
+  .introBg img {
+    object-position: center bottom;
+  }
+}
+
+.introContent {
+  position: relative;
+}
+
+.introHeader {
+  font-size: 5rem;
+  line-height: 100%;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+@media (width >= 768px) {
+  .introHeader {
+    font-size: 9rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+.introText {
+  margin: 3.2rem 0 0;
+  font-size: 2rem;
+  line-height: 130%;
+  text-align: center;
+}
+
+@media (width >= 768px) {
+  .introText {
+    max-width: 78.2rem;
+    margin: 4rem auto 0;
+    font-size: 2.4rem;
+    line-height: 140%;
+  }
+}
+
+.introAction {
+  margin: 3.2rem 0 0;
+  text-align: center;
+  /* Rises in at 0.4s, like the source's CTA reveal. */
+  opacity: 0;
+  translate: 0 2rem;
+}
+
+@media (width >= 768px) {
+  .introAction {
+    margin: 4rem 0 0;
+  }
+}
+
+.introActionShown {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 0.4s 0.6s,
+    translate 1.5s var(--ease-out-expo) 0.4s;
+}
+
+/* ---------- BentoSection ---------- */
+.bento {
+  position: relative;
+  margin: 8rem 0;
+}
+
+@media (width >= 768px) {
+  .bento {
+    margin: 15rem 0;
+  }
+}
+
+.bentoHeader {
+  margin: 0 0 4rem;
+  font-size: 4.2rem;
+  font-weight: 500;
+  line-height: 110%;
+  text-align: center;
+}
+
+@media (width >= 768px) {
+  .bentoHeader {
+    margin-bottom: 10rem;
+    font-size: 8rem;
+    line-height: 100%;
+    letter-spacing: -0.01em;
+  }
+}
+
+.bentoItems {
+  display: grid;
+  gap: 0.8rem;
+}
+
+@media (width >= 768px) {
+  .bentoItems {
+    grid-template-columns: 50.4rem auto 50.4rem;
+    gap: 1.6rem;
+  }
+}
+
+.bentoItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0.8rem;
+  background: #f1f3fa;
+  /* Scale from .8 and fade in, 2s expo.out, 0.2s apart. */
+  opacity: 0;
+  scale: 0.8;
+}
+
+@media (width >= 768px) {
+  .bentoItem {
+    border-radius: 2rem;
+  }
+}
+
+.bentoItemsShown .bentoItem {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 2s var(--ease-out-expo) calc(var(--i) * 0.2s),
+    scale 2s var(--ease-out-expo) calc(var(--i) * 0.2s);
+}
+
+.bentoLg {
+  flex-direction: column-reverse;
+}
+
+@media (width >= 768px) {
+  .bentoLg {
+    grid-column: span 2;
+  }
+}
+
+.bentoMedia {
+  position: relative;
+  height: 20rem;
+}
+
+@media (width >= 768px) {
+  .bentoMedia {
+    height: 25rem;
+  }
+
+  .bentoLg .bentoMedia {
+    height: 35rem;
+  }
+}
+
+.bentoMedia img {
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.bentoInfo {
+  padding: 3rem;
+}
+
+@media (width >= 768px) {
+  .bentoInfo {
+    padding: 4rem 4rem 0;
+  }
+
+  .bentoLg .bentoInfo {
+    padding: 0 4rem 4rem;
+  }
+}
+
+.bentoTitle {
+  font-size: 3.2rem;
+  line-height: 110%;
+}
+
+@media (width >= 768px) {
+  .bentoTitle {
+    font-size: 4.2rem;
+  }
+}
+
+.bentoText {
+  margin: 1.6rem 0 0;
+  font-size: 2rem;
+  line-height: 140%;
+  letter-spacing: 0.02em;
+}
+
+@media (width >= 768px) {
+  .bentoText {
+    font-size: 2.4rem;
+    letter-spacing: normal;
+  }
+}
+
+/* ---------- StackedSection ---------- */
+.stacked {
+  position: relative;
+}
+
+@media (width >= 768px) {
+  .stacked {
+    padding: 15rem 0;
+    color: #fff;
+  }
+
+  .stackedFill {
+    position: absolute;
+    inset: 0;
+    bottom: -8rem;
+    border-radius: 8rem 8rem 0 0;
+    background: #000;
+  }
+}
+
+.stackedContent,
+.stackedMain {
+  position: relative;
+}
+
+.stackedHeader {
+  margin: 0 0 4rem;
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: -0.02em;
+}
+
+.stackedItems {
+  display: grid;
+  gap: 0.8rem;
+}
+
+@media (width >= 768px) {
+  .stackedHeader {
+    position: sticky;
+    top: 15vh;
+    margin: 0 0 10rem;
+    font-size: 8rem;
+  }
+
+  .stackedItems {
+    gap: 5rem;
+  }
+}
+
+.stackedItem {
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: #000;
+}
+
+@media (width >= 768px) {
+  .stackedItem {
+    position: sticky;
+    top: 15vh;
+    border-radius: 2rem;
+  }
+}
+
+.box {
+  position: relative;
+  display: grid;
+  padding: 1rem;
+  color: #fff;
+  background: #43494c;
+}
+
+@media (width >= 768px) {
+  .box {
+    grid-template-columns: auto 45rem;
+    gap: 5.6rem;
+    height: 46.6rem;
+    padding: 0.8rem;
+  }
+}
+
+.boxLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  padding: 3rem 2rem 2rem;
+}
+
+@media (width >= 768px) {
+  .boxLeft {
+    justify-content: space-between;
+    padding: 3rem;
+  }
+}
+
+.boxHead {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.logo {
+  max-width: 15rem;
+  height: 4rem;
+  line-height: 1;
+}
+
+@media (width >= 768px) {
+  .logo {
+    max-width: none;
+  }
+}
+
+.logo svg {
+  width: 100%;
+  height: 100%;
+  vertical-align: top;
+}
+
+.dot {
+  width: 0.7rem;
+  min-width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.2;
+}
+
+.boxTitle {
+  font-size: 1.6rem;
+}
+
+.boxText {
+  font-size: 2rem;
+  line-height: 140%;
+  letter-spacing: 0.02em;
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 0.2rem;
+}
+
+@media (width >= 768px) {
+  .cover {
+    border-radius: 1.2rem;
+  }
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- QuickContactSection ---------- */
+.quick {
+  position: relative;
+  margin: 8rem 0;
+}
+
+@media (width >= 768px) {
+  .quick {
+    margin: 0 0 15rem;
+    padding: 15rem 0 0;
+  }
+
+  .quickFill {
+    position: absolute;
+    inset: 0;
+    border-radius: 8rem 8rem 0 0;
+    background: #fff;
+  }
+}
+
+.quickContent {
+  position: relative;
+}
+
+.quickHeader {
+  margin: 0 0 4rem;
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: -0.02em;
+}
+
+@media (width >= 768px) {
+  .quickHeader {
+    margin: 0 0 10rem;
+    font-size: 8rem;
+  }
+}
+
+.quickMain {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem;
+  border-radius: 2rem;
+  color: #fff;
+  background: #000;
+  /* Rises 70px and fades in as it enters. */
+  opacity: 0;
+  translate: 0 70px;
+}
+
+@media (width >= 768px) {
+  .quickMain {
+    display: grid;
+    align-items: center;
+    padding: 10rem 15rem;
+  }
+}
+
+.quickMainShown {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    translate 2s var(--ease-out-expo);
+}
+
+.quickBg {
+  position: absolute;
+  inset: 0;
+}
+
+.quickBg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.form {
+  position: relative;
+  display: grid;
+  gap: 3.6rem;
+}
+
+@media (width >= 768px) {
+  .form {
+    gap: 6.4rem;
+  }
+}
+
+.formGrid {
+  display: grid;
+  gap: 3.6rem;
+}
+
+@media (width >= 768px) {
+  .formGrid {
+    grid-auto-flow: column;
+    gap: 0 4rem;
+  }
+}
+
+/* UnderlineInput (-size-sm): the line slides in with a curved "wave" mask on focus. */
+.field {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.field input,
+.field textarea {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  padding: 2rem 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  color: currentColor;
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 100%;
+  resize: none;
+}
+
+.field textarea {
+  line-height: 120%;
+  field-sizing: content;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: currentColor;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.field input:focus::placeholder,
+.field textarea:focus::placeholder {
+  opacity: 0.3;
+}
+
+.field input:autofill {
+  -webkit-text-fill-color: currentColor;
+  caret-color: currentColor;
+  background-clip: text;
+  transition: color 999999s;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  width: 300%;
+  background: currentColor;
+  opacity: 0.3;
+  pointer-events: none;
+  transform: translate(-66.66%);
+  transition:
+    transform cubic-bezier(0, 0.25, 0.5, 1),
+    opacity 0.4s;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23000' d='M0,59 L400,59 Q600,35 800,59 L1200,59'/%3E%3C/svg%3E");
+  mask-position: center bottom;
+  mask-size: 100% 41px;
+  mask-repeat: repeat-x;
+}
+
+.field :is(input, textarea):hover ~ .line {
+  opacity: 0.6;
+}
+
+.field :is(input, textarea):focus ~ .line {
+  opacity: 1;
+  transform: translate(0);
+  transition-duration: 0.8s, 0.4s;
+}
+
+.field :is(input, textarea):not(:placeholder-shown) ~ .line {
+  opacity: 1;
+}
+
+.field :is(input, textarea):user-invalid ~ .line {
+  opacity: 0.8;
+  background: #eb4242;
+}
+
+.required {
+  position: absolute;
+  top: 2.8rem;
+  right: 0;
+  z-index: 1;
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  background: #ff424d;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23000' d='m6.75 4.2 2.96-2.97 1.06 1.06-2.96 2.96H12v1.5H7.8l2.97 2.96-1.06 1.06-2.96-2.96V12h-1.5V7.81l-2.96 2.96-1.06-1.06 2.96-2.96H0v-1.5h4.19L1.23 2.29l1.06-1.06 2.96 2.96V0h1.5v4.2Z'/%3E%3C/svg%3E");
+  mask-size: cover;
+}
+
+/* FileInput (-size-sm) */
+.file {
+  position: relative;
+  width: fit-content;
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.add {
+  position: relative;
+  z-index: 2;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 120%;
+  cursor: pointer;
+  transition: opacity 0.4s;
+}
+
+.add svg {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.78em;
+  margin: 0 0.5em 0 0;
+  vertical-align: middle;
+}
+
+.add span {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.add span::before,
+.add span::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 7px;
+  border-bottom: 1px solid;
+}
+
+.add span::before {
+  opacity: 0.2;
+}
+
+.add span::after {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.add:hover span::after {
+  transform: scaleX(1);
+}
+
+.fileItems {
+  position: relative;
+  display: inline-block;
+  margin: -12px 0;
+  padding: 3.5rem 0 0;
+}
+
+@media (width >= 768px) {
+  .fileItems {
+    padding: 4rem 0 0;
+  }
+}
+
+.fileItem {
+  display: flex;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.7rem;
+  line-height: 117%;
+  text-align: left;
+  word-break: break-word;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    opacity 0.15s;
+}
+
+@media (width >= 768px) {
+  .fileItem {
+    font-size: 2rem;
+  }
+}
+
+.fileItem:hover {
+  opacity: 0.7;
+  transform: translate(5px);
+}
+
+.fileItem i {
+  position: relative;
+  flex-shrink: 0;
+  width: 0.8em;
+  height: 0.8em;
+  margin: 0.3em 1.2rem 0 0;
+}
+
+@media (width >= 768px) {
+  .fileItem i {
+    margin: 0.3em 2.3rem 0 0;
+  }
+}
+
+.fileItem i::before,
+.fileItem i::after {
+  content: "";
+  position: absolute;
+  top: 0.25em;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+
+.fileItem i::after {
+  transform: rotate(45deg);
+}
+
+.fileItem b {
+  font-weight: 500;
+}
+
+.fileMessage {
+  display: block;
+  margin: 3rem 0 0;
+  color: #eb4242;
+  font-size: 1.6rem;
+}
+
+.submit {
+  display: grid;
+}
+
+@media (width >= 768px) {
+  .submit {
+    width: 18rem;
+    margin-left: auto;
+  }
+}
+
+/* MessageModal: a white sheet that wipes in from the bottom over a dim backdrop. */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  outline: none;
+  background: none;
+  color: #000;
+  opacity: 0;
+  transition:
+    opacity 0.6s,
+    display 0.6s allow-discrete;
+}
+
+.modal[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+  }
+}
+
+.modalBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.3);
+}
+
+.modalContent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  clip-path: inset(100% 0 0);
+  transition: clip-path 0.6s;
+}
+
+.modal[open] .modalContent {
+  clip-path: inset(0);
+}
+
+@starting-style {
+  .modal[open] .modalContent {
+    clip-path: inset(100% 0 0);
+  }
+}
+
+.modalHeader {
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@media (width >= 768px) {
+  .modalHeader {
+    font-size: 9rem;
+  }
+}
+
+.modalText {
+  max-width: 84rem;
+  margin: 3.2rem 0 0;
+  font-size: 2rem;
+  line-height: 130%;
+  letter-spacing: 0.02em;
+}
+
+@media (width >= 768px) {
+  .modalText {
+    font-size: 2.4rem;
+    line-height: 120%;
+  }
+}
+
+.modalText a {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introBg,
+  .introAction,
+  .bentoItem,
+  .quickMain {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}

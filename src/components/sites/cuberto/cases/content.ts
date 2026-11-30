@@ -4,7 +4,7 @@ import data from "./cases.json";
 export type Inline =
   | string
   | { br: "desktop" | "always" }
-  | { tag: "a" | "strong" | "b" | "em" | "span"; href?: string | null; children: Inline[] };
+  | { tag: "a" | "strong" | "b" | "em" | "span" | "small"; href?: string | null; children: Inline[] };
 
 export type Block = { p: Inline[] } | { ul: Inline[][] };
 
@@ -20,7 +20,18 @@ export type OverviewSection = {
   caption?: { tag: string; content: Inline[] };
   text?: Block[];
   links?: { label: string; href: string }[];
-  tiles?: { highlighted: boolean; caption: string; text: Block[] }[];
+  tiles?: {
+    highlighted: boolean;
+    caption: string;
+    text: Block[];
+    icon?: string;
+    title?: string;
+    lg?: boolean;
+    description?: Block[];
+  }[];
+  /** Service pages: the next section keeps its top margin after a grid-less overview. */
+  keepNextMargin?: boolean;
+  note?: Block[];
 };
 
 export type SplitshowSection = {

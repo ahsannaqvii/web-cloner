@@ -8,7 +8,8 @@ import { ORIGIN, ROUTES, navLinks, services } from "./content";
 import { Container, CtaButton, CubertoLogo, Roll, SmartLink } from "./ui";
 import s from "./Navbar.module.css";
 
-export function Navbar() {
+/** Site header. `inverse`: white logo, links and button while over a dark top section (desktop). */
+export function Navbar({ inverse = false }: { inverse?: boolean }) {
   const [fixed, setFixed] = useState(false);
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
@@ -38,7 +39,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className={cn(s.navbar, fixed && s.fixed, visible && s.visible, open && s.open)}>
+    <header className={cn(s.navbar, inverse && s.inverse, fixed && s.fixed, visible && s.visible, open && s.open)}>
       <div className={s.fill} aria-hidden />
       <div className={s.strip}>
         <Container className={s.container}>
@@ -66,7 +67,7 @@ export function Navbar() {
                   <div className={s.title}>Menu</div>
                   <div className={s.navs}>
                     <div
-                      className={s.nav}
+                      className={cn(s.nav, pathname.startsWith(`${ROUTES.services}/`) && s.current)}
                       onMouseEnter={() => setServicesOpen(true)}
                       onMouseLeave={() => setServicesOpen(false)}
                     >
@@ -85,9 +86,14 @@ export function Navbar() {
                         <div className={s.dropdownContent}>
                           <div className={s.links}>
                             {services.map((item) => (
-                              <a key={item.title} href={item.href}>
+                              <SmartLink
+                                key={item.title}
+                                href={item.href}
+                                aria-current={item.href === pathname ? "page" : undefined}
+                                onClick={() => setOpen(false)}
+                              >
                                 {item.title}
-                              </a>
+                              </SmartLink>
                             ))}
                                                       </div>
                         </div>

@@ -30,8 +30,14 @@ function SocialIcon({ name }: { name: (typeof socials)[number]["name"] }) {
   );
 }
 
-/** OutroSection: "Have a product to build or rethink?" over the blurred background. */
-export function Outro() {
+/** OutroSection: closing call to action over the blurred background (defaults: the homepage copy). */
+export function Outro({
+  header = "Have a product to build or rethink?",
+  text = "Tell us where the product is today, what you are trying to achieve and what is getting in the way.",
+}: {
+  header?: string;
+  text?: string;
+}) {
   return (
     <section className={s.outro}>
       <div className={s.outroBg} aria-hidden>
@@ -39,10 +45,8 @@ export function Outro() {
         <img src="/sites/cuberto/outro-bg.jpg" alt="" loading="lazy" />
       </div>
       <Container className={s.outroContent}>
-        <RevealHeading className={s.outroHeader} text="Have a product to build or rethink?" />
-        <p className={s.outroText}>
-          Tell us where the product is today, what you are trying to achieve and what is getting in the way.
-        </p>
+        <RevealHeading className={s.outroHeader} text={header} />
+        <p className={s.outroText}>{text}</p>
         <div className={s.outroAction}>
           <CtaButton href={`${ORIGIN}/contacts/`} fill inverse size="md">
             Get in touch

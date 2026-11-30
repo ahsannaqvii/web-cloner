@@ -57,3 +57,59 @@ export function Header({ className, stagger, children }: { className: string; st
     </div>
   );
 }
+
+export type SummaryItem = {
+  key: string;
+  icon: ReactNode;
+  motion: "spin" | "spinReverse" | "stroke";
+  title: string;
+  text: ReactNode;
+};
+
+/**
+ * SummarySection list: a header, then rows of an animated line icon, a small caption hanging left
+ * of the text column, and the text. `inverseFill` is the About page's black rounded block.
+ */
+export function SummaryList({
+  id,
+  header,
+  items,
+  variant = "plain",
+}: {
+  id?: string;
+  header: ReactNode;
+  items: SummaryItem[];
+  variant?: "plain" | "inverseFill";
+}) {
+  const inverse = variant === "inverseFill";
+  return (
+    <section className={cn(s.summary, inverse && s.summaryFill, inverse && s.inverse)} id={id}>
+      {inverse && <div className={cn(s.fill, s.fillJoined)} aria-hidden />}
+      <div className={s.summaryContent}>
+        <Container size="lg">
+          <Header className={s.summaryHeader} stagger={0.2}>
+            {header}
+          </Header>
+          {items.map((b) => (
+            <div key={b.key}>
+              <DrawDivider className={s.summaryDivider} />
+              <div className={s.summaryGrid}>
+                <div className={s.summaryLeft}>
+                  <div className={cn(s.icon, s[b.motion])}>{b.icon}</div>
+                </div>
+                <div className={s.summaryRight}>
+                  <div className={s.info}>
+                    <div className={cn(s.summaryCaption, s.offset)}>
+                      <h3>{b.title}</h3>
+                    </div>
+                    <SplitReveal className={s.summaryText}>{b.text}</SplitReveal>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </Container>
+      </div>
+    </section>
+  );
+}
