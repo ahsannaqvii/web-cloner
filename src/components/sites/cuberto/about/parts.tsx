@@ -10,9 +10,6 @@ import s from "./About.module.css";
 
 /* Section building blocks shared by the About page and the case studies. */
 
-/** Desktop-only line break (cuberto `<br class="-gxs">`). */
-export const Br = () => <br className={s.desktopBreak} />;
-
 /** Elastic divider that draws in from the left (scaleX 0 → 1, 3s expo.out) as it scrolls into view. */
 export function DrawDivider({ className }: { className: string }) {
   return (

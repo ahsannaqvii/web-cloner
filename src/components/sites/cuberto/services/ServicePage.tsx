@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { Faq } from "../Bottom";
-import { ORIGIN, ROUTES } from "../content";
+import { ROUTES } from "../content";
 import { Features } from "../Features";
 import { Footer, Outro } from "../Footer";
 import { InView } from "../InView";
@@ -31,7 +31,7 @@ function Intro({ section }: { section: IntroSection }) {
           </SplitReveal>
           <SplitReveal className={s.introText}>{renderBlocks(section.text)}</SplitReveal>
           <InView className={s.introAction} shownClassName={s.introActionShown}>
-            <CtaButton href={`${ORIGIN}/contacts/`} fill inverse size="md">
+            <CtaButton href={ROUTES.contact} fill inverse size="md">
               Get in touch
             </CtaButton>
           </InView>
@@ -50,11 +50,7 @@ function Bento({ section }: { section: BentoSection }) {
         </SplitReveal>
         <InView className={s.bentoItems} shownClassName={s.bentoItemsShown}>
           {section.items.map((it, i) => (
-            <div
-              key={it.title}
-              className={cn(s.bentoItem, it.lg && s.bentoLg)}
-              style={{ "--i": i } as CSSProperties}
-            >
+            <div key={it.title} className={cn(s.bentoItem, it.lg && s.bentoLg)} style={{ "--i": i } as CSSProperties}>
               <div className={s.bentoInfo}>
                 <div className={s.bentoTitle}>
                   <h3>{it.title}</h3>

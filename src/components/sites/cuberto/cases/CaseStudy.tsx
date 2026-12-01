@@ -157,12 +157,7 @@ export function Overview({ o }: { o: OverviewSection }) {
             {o.tiles.map((t, i) => (
               <div
                 key={i}
-                className={cn(
-                  s.tile,
-                  t.highlighted && s.tileHighlighted,
-                  t.lg && s.tileLg,
-                  t.description && s.tileTop,
-                )}
+                className={cn(s.tile, t.highlighted && s.tileHighlighted, t.lg && s.tileLg, t.description && s.tileTop)}
                 style={{ "--i": i } as CSSProperties}
               >
                 {(t.caption || t.icon || t.title) && (

@@ -49,8 +49,16 @@ export function BenefitIcon({ name }: { name: "polygon" | "burst" | "cross" | "r
             strokeWidth="4"
             d="M44.95 77.68A38.02 38.02 0 0 1 2.32 44.95 38.02 38.02 0 0 1 35.05 2.32a38.02 38.02 0 0 1 42.63 32.73 38.02 38.02 0 0 1-32.73 42.63Z"
           />
-          <path stroke="currentColor" strokeWidth="4" d="M44.95 77.68a25.01 25.01 0 0 1-6.51-49.58 25.01 25.01 0 0 1 6.51 49.58Z" />
-          <path stroke="currentColor" strokeWidth="4" d="M41.56 51.9a25.01 25.01 0 0 1-6.51-49.58 25.01 25.01 0 0 1 6.51 49.58Z" />
+          <path
+            stroke="currentColor"
+            strokeWidth="4"
+            d="M44.95 77.68a25.01 25.01 0 0 1-6.51-49.58 25.01 25.01 0 0 1 6.51 49.58Z"
+          />
+          <path
+            stroke="currentColor"
+            strokeWidth="4"
+            d="M41.56 51.9a25.01 25.01 0 0 1-6.51-49.58 25.01 25.01 0 0 1 6.51 49.58Z"
+          />
         </svg>
       );
   }

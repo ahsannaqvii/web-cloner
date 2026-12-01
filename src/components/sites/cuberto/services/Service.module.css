@@ -762,6 +762,13 @@
   }
 }
 
+/* FileInput, full size (contact page). */
+@media (width >= 768px) {
+  .fileLg .add {
+    font-size: 3.2rem;
+  }
+}
+
 /* MessageModal: a white sheet that wipes in from the bottom over a dim backdrop. */
 .modal {
   position: fixed;

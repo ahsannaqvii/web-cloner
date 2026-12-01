@@ -160,13 +160,7 @@ export function FeedbackCarousel({ items }: { items: Feedback[] }) {
         }}
       >
         {slides.map((item, i) => (
-          <div
-            key={i}
-            className={s.item}
-            style={{ marginRight: SPACE }}
-            aria-hidden={i !== pos}
-            inert={i !== pos}
-          >
+          <div key={i} className={s.item} style={{ marginRight: SPACE }} aria-hidden={i !== pos} inert={i !== pos}>
             <Slide item={item} shown={shown} onNext={() => pos < n + 1 && go(pos + 1)} />
           </div>
         ))}

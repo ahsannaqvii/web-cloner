@@ -117,8 +117,6 @@
   height: 4rem;
 }
 
-
-
 .tileText {
   max-width: 32rem;
   font-size: 2.4rem;
@@ -158,7 +156,7 @@
   }
 }
 
-/* ---------- Dark rounded sections (Insights + FAQ) ---------- */
+/* ---------- Dark rounded section (FAQ) ---------- */
 .dark {
   position: relative;
   color: #fff;
@@ -174,24 +172,10 @@
   .fill {
     border-radius: 8rem 8rem 0 0;
   }
-
-  .fillJoined {
-    bottom: -8rem;
-  }
 }
 
 .inner {
   position: relative;
-}
-
-.insights {
-  padding: 8rem 0 0;
-}
-
-@media (width >= 768px) {
-  .insights {
-    padding: 15rem 0 0;
-  }
 }
 
 .header {
@@ -209,101 +193,6 @@
   }
 }
 
-.insightsHead {
-  position: relative;
-}
-
-.offset {
-  margin: 0 0 4rem;
-}
-
-@media (width >= 768px) {
-  .offset {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin: 0;
-  }
-}
-
-.entries {
-  display: grid;
-  gap: 6rem;
-}
-
-@media (width >= 768px) {
-  .entries {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  }
-}
-
-.entry {
-  display: block;
-}
-
-.thumb {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 2rem;
-  transform: translateZ(0);
-}
-
-.thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.01);
-}
-
-@media (pointer: fine) {
-  .thumb,
-  .thumb img {
-    transition: transform 0.4s;
-  }
-
-  .entry:hover .thumb {
-    transform: scale(0.98);
-  }
-
-  .entry:hover .thumb img {
-    transform: scale(1.02);
-  }
-}
-
-.category {
-  display: block;
-  margin: 2rem 0 0;
-  font-size: 1.6rem;
-  line-height: 130%;
-  text-transform: uppercase;
-  opacity: 0.5;
-}
-
-@media (width >= 768px) {
-  .category {
-    margin-top: 2.4rem;
-  }
-}
-
-.entryTitle {
-  display: block;
-  margin: 0.8rem 0 0;
-  font-size: 2.4rem;
-  line-height: 140%;
-}
-
-.date {
-  display: block;
-  margin: 0.8rem 0 0;
-  font-size: 1.6rem;
-  line-height: 130%;
-  opacity: 0.5;
-}
-
 /* ---------- FAQ ---------- */
 .faq {
   padding: 8rem 0 0;
@@ -313,10 +202,6 @@
   .faq {
     padding-top: 15rem;
   }
-}
-
-.faq .fill {
-  border-radius: 0;
 }
 
 .faqDivider {

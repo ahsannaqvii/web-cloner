@@ -7,7 +7,7 @@ import { SplitReveal } from "./SplitReveal";
 import { Container, MoreButton } from "./ui";
 import s from "./Features.module.css";
 
-export type FeatureItem = { title: string; text: string; bg: string; href?: string };
+type FeatureItem = { title: string; text: string; bg: string; href?: string };
 
 /**
  * FeatureSection: cards that darken one after another as they scroll up (scroll-scrubbed on

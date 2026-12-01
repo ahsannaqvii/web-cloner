@@ -1,0 +1,20 @@
+{
+  "name": "card-videos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "build:inspection": "remotion render src/index.ts Inspection ../../public/sites/infeniti/projects/quality-inspection.mp4 --scale=1.5 --crf=28 --codec=h264 --pixel-format=yuv420p && remotion still src/index.ts Inspection ../../public/sites/infeniti/projects/quality-inspection.jpg --frame=0 --scale=1.5 --image-format=jpeg --jpeg-quality=85",
+    "build:driving": "remotion render src/index.ts Driving ../../public/sites/infeniti/projects/driving-practice.mp4 --scale=1.5 --crf=28 --codec=h264 --pixel-format=yuv420p && remotion still src/index.ts Driving ../../public/sites/infeniti/projects/driving-practice.jpg --frame=0 --scale=1.5 --image-format=jpeg --jpeg-quality=85",
+    "build": "npm run build:inspection && npm run build:driving && npm run build:zehenify && npm run build:padel && npm run build:services",
+    "build:zehenify": "remotion render src/index.ts Zehenify ../../public/sites/infeniti/projects/mental-health.mp4 --scale=1.5 --crf=28 --codec=h264 --pixel-format=yuv420p && remotion still src/index.ts Zehenify ../../public/sites/infeniti/projects/mental-health.jpg --frame=0 --scale=1.5 --image-format=jpeg --jpeg-quality=85",
+    "build:padel": "remotion render src/index.ts Padel ../../public/sites/infeniti/projects/padel-marketplace.mp4 --scale=1.5 --crf=28 --codec=h264 --pixel-format=yuv420p && remotion still src/index.ts Padel ../../public/sites/infeniti/projects/padel-marketplace.jpg --frame=0 --scale=1.5 --image-format=jpeg --jpeg-quality=85",
+    "build:services": "remotion render src/index.ts Services ../../public/sites/infeniti/projects/services-marketplace.mp4 --scale=1.5 --crf=28 --codec=h264 --pixel-format=yuv420p && remotion still src/index.ts Services ../../public/sites/infeniti/projects/services-marketplace.jpg --frame=0 --scale=1.5 --image-format=jpeg --jpeg-quality=85"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  }
+}

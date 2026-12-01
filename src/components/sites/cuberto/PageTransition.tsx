@@ -9,10 +9,10 @@ const SHOW = 700; // ms, white panel grows from the bottom (power4.inOut)
 const HIDE = 400; // ms, panel fades out on the new page
 
 /** Fired on `window` once the new page is uncovered; scroll reveals wait for it. */
-export const PAGE_ENTER = "cuberto:page-enter";
+const PAGE_ENTER = "cuberto:page-enter";
 
 /** True while the transition covers the page (`html.loader`, as on the source). */
-export function isPageCovered() {
+function isPageCovered() {
   return document.documentElement.classList.contains("loader");
 }
 

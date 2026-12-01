@@ -5,9 +5,8 @@ import { Navbar } from "@/components/sites/cuberto/Navbar";
 import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
 
 export const metadata: Metadata = {
-  title: "Company | Cuberto",
-  description:
-    "Cuberto is a tight-knit team of experts building websites, mobile apps and brands. Awwwards Agency of the Year.",
+  title: "About - More Than Software. A Partner in the Product",
+  description: "Technology partner building custom software around complex workflows",
 };
 
 export default function CubertoAbout() {

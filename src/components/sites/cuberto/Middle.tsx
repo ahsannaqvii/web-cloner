@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { RevealHeading } from "./RevealHeading";
-import { ROUTES, logos, testimonials, workColumns } from "./content";
+import { ROUTES, home, logos, testimonials, workColumns } from "./content";
 import { SplitReveal } from "./SplitReveal";
 import { Container, CtaButton, SmartLink } from "./ui";
 import { WorkCard } from "./WorkCard";
@@ -9,15 +9,15 @@ import s from "./Middle.module.css";
 
 export type Logo = { src: string; name: string; href?: string };
 
-/** LogoreelSection: a 4-column grid of client logos; logos with a case study link to it. */
-export function LogoReel({ header, items }: { header: string; items: Logo[] }) {
+/** LogoreelSection: a grid of client logos (4 across on desktop by default); logos with a case study link to it. */
+export function LogoReel({ header, items, columns = 4 }: { header: string; items: Logo[]; columns?: 3 | 4 }) {
   return (
     <section className={s.logoreel}>
       <Container size="lg">
         <SplitReveal as="h2" className={s.logoHeader}>
           {header}
         </SplitReveal>
-        <div className={s.logos}>
+        <div className={cn(s.logos, columns === 3 && s.logosThree)}>
           {items.map((l) => {
             // eslint-disable-next-line @next/next/no-img-element
             const img = <img src={l.src} alt={`${l.name} logo`} width={300} height={126} loading="lazy" />;
@@ -37,7 +37,11 @@ export function LogoReel({ header, items }: { header: string; items: Logo[] }) {
   );
 }
 
-export type Testimonial = { text: string; logoSrc: string; logo: string };
+/** Signed either with a company logo (service pages) or with the client's name and role. */
+export type Testimonial = { text: string } & (
+  | { logoSrc: string; logo: string; name?: never; role?: never }
+  | { name: string; role: string; logoSrc?: never; logo?: never }
+);
 
 /** SummarySection testimonials: quote cards fanned out, straightening on hover. */
 export function Testimonials({
@@ -59,12 +63,19 @@ export function Testimonials({
         </SplitReveal>
         <div className={s.testimonials}>
           {items.map((t) => (
-            <figure key={t.logo} className={s.testimonial}>
+            <figure key={t.name ?? t.logo} className={s.testimonial}>
               <span className={s.quotes} aria-hidden />
               <blockquote className={s.quote}>{t.text}</blockquote>
               <span className={s.divider} aria-hidden />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={s.testimonialLogo} src={t.logoSrc} alt={`${t.logo} logo`} loading="lazy" />
+              {t.name !== undefined ? (
+                <figcaption>
+                  <span className={s.name}>{t.name}</span>
+                  <span className={s.role}>{t.role}</span>
+                </figcaption>
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className={s.testimonialLogo} src={t.logoSrc} alt={`${t.logo} logo`} loading="lazy" />
+              )}
             </figure>
           ))}
         </div>
@@ -77,7 +88,7 @@ export function Testimonials({
 export function Middle() {
   return (
     <>
-      <LogoReel header="Trusted by remarkable global brands" items={logos} />
+      <LogoReel header={home.logosHeader} items={logos} columns={3} />
 
       <section className={cn(s.summary, s.inverse, s.joined)}>
         <div className={s.fillBg} aria-hidden />

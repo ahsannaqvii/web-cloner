@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import { ORIGIN, ROUTES, navLinks, services } from "./content";
-import { Container, CtaButton, CubertoLogo, Roll, SmartLink } from "./ui";
+import { ROUTES, navLinks, services } from "./content";
+import { Container, CtaButton, InfenitiLogo, Roll, SmartLink } from "./ui";
 import s from "./Navbar.module.css";
 
 /** Site header. `inverse`: white logo, links and button while over a dark top section (desktop). */
@@ -44,8 +44,8 @@ export function Navbar({ inverse = false }: { inverse?: boolean }) {
       <div className={s.strip}>
         <Container className={s.container}>
           <div className={s.grid}>
-            <Link href={ROUTES.home} className={s.logo} aria-label="Digital Design &amp; Development Agency">
-              <CubertoLogo />
+            <Link href={ROUTES.home} className={s.logo} aria-label="Infeniti home">
+              <InfenitiLogo />
             </Link>
 
             <div className={s.toggleCol}>
@@ -95,7 +95,7 @@ export function Navbar({ inverse = false }: { inverse?: boolean }) {
                                 {item.title}
                               </SmartLink>
                             ))}
-                                                      </div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -117,8 +117,8 @@ export function Navbar({ inverse = false }: { inverse?: boolean }) {
                     })}
                   </div>
                   <div className={s.actions}>
-                    <CtaButton href={`${ORIGIN}/contacts/`} fill size="md" className={s.action}>
-                      Contacts
+                    <CtaButton href={ROUTES.contact} fill={pathname !== ROUTES.contact} size="md" className={s.action}>
+                      Contact Now
                     </CtaButton>
                   </div>
                 </nav>

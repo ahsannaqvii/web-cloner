@@ -29,12 +29,7 @@ export function WorkCard({
   const stop = () => ref.current?.pause();
 
   return (
-    <SmartLink
-      href={href}
-      className={s.card}
-      onPointerEnter={play}
-      onPointerLeave={stop}
-    >
+    <SmartLink href={href} className={s.card} onPointerEnter={play} onPointerLeave={stop}>
       <span className={cn(s.preview, sm && s.previewSm)}>
         <span className={cn(s.media, s.mediaImage)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -4,11 +4,12 @@ import { Footer, Outro } from "../Footer";
 import { InView } from "../InView";
 import { SplitReveal } from "../SplitReveal";
 import { Container } from "../ui";
-import { benefits, counters, feedback, media, partners, splitshows } from "./content";
+import { testimonials } from "../content";
+import { copy, counters, media, pillars, process, splitshows, timeline } from "./content";
 import { FeedbackCarousel } from "./FeedbackCarousel";
 import { BenefitIcon } from "./icons";
 import { Parallax } from "./Parallax";
-import { Br, Caption, DrawDivider, Header, Preview, SummaryList } from "./parts";
+import { Caption, DrawDivider, Header, Preview, SummaryList } from "./parts";
 import s from "./About.module.css";
 
 function Splitshow({ pair }: { pair: (typeof splitshows)[number] }) {
@@ -32,15 +33,20 @@ function Splitshow({ pair }: { pair: (typeof splitshows)[number] }) {
   );
 }
 
-/** cuberto.com/about — "Creativity meets technology". */
+const feedback = testimonials.map((t) => ({
+  name: t.name,
+  company: t.role,
+  text: t.text,
+}));
+
+/** cuberto.com/about layout and images, with infeniti.io/about's copy. */
 export function About() {
   return (
     <>
       <section className={s.tophead}>
         <Container>
           <SplitReveal as="h1" className={s.title}>
-            Creativity
-            <Br /> meets technology
+            {copy.title}
           </SplitReveal>
         </Container>
       </section>
@@ -54,15 +60,11 @@ export function About() {
         <Container size="lg">
           <div className={s.grid}>
             <div className={s.left}>
-              <Caption as="h2">Our goal</Caption>
+              <Caption as="h2">{copy.aboutCaption}</Caption>
             </div>
             <div className={s.right}>
               <SplitReveal className={s.text}>
-                <p>
-                  From the moment our company was founded, we have helped our clients find exceptional solutions for
-                  their businesses, creating memorable brands and digital products. Our expertise grows with each year,
-                  and our accumulated experience empowers us to develop products exactly as they should be.
-                </p>
+                <p>{copy.about}</p>
               </SplitReveal>
             </div>
           </div>
@@ -73,31 +75,17 @@ export function About() {
 
       <section className={s.overview} id="advantage">
         <Container size="lg">
-          <Header className={s.header}>
-            Simply put, we dare
-            <Br /> what others don&apos;t
-          </Header>
+          <Header className={s.header}>{copy.pillarsHeader}</Header>
           <DrawDivider className={s.divider} />
           <div className={s.grid}>
             <div className={s.left}>
-              <Caption>
-                Simply put, we dare
-                <br className={s.desktopBreak} /> what others don&apos;t
-              </Caption>
+              <Caption>{copy.pillarsHeader2}</Caption>
             </div>
             <div className={s.right}>
               <SplitReveal className={s.text}>
-                <p>
-                  We make things, and we&apos;re awesome at it. Cuberto is a tight-knit team of experts who are ready
-                  to tackle the most intricate puzzles when it comes to websites and mobile apps development. We love
-                  what we do and we bet on the success of each and every project we undertake.
-                </p>
-                <p>
-                  Mainstream? No, thanks. Because it&apos;s not just work, it&apos;s passion. It&apos;s not just
-                  clients, it&apos;s people. Every project we take on is important to us, and every client is a big
-                  deal. We take care of your projects, your deadlines, and your nerves no matter what, and that’s a
-                  promise.
-                </p>
+                {pillars.map((p) => (
+                  <p key={p.text}>{p.text}</p>
+                ))}
               </SplitReveal>
               <InView className={s.counters} shownClassName={s.countersShown}>
                 {counters.map((c, i) => (
@@ -119,69 +107,6 @@ export function About() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={media.office} alt="" loading="lazy" />
       </Preview>
-
-      <section className={s.overview} id="awwwards">
-        <Container size="lg">
-          <Header className={s.header}>
-            Agency of the Year
-            <Br /> according to
-            <Br /> Awwwards
-          </Header>
-          <DrawDivider className={s.divider} />
-          <div className={s.grid}>
-            <div className={s.left}>
-              <Caption>
-                Agency of the Year
-                <br className={s.desktopBreak} /> according to
-                <br className={s.desktopBreak} /> Awwwards
-              </Caption>
-            </div>
-            <div className={s.right}>
-              <SplitReveal className={s.text}>
-                <p>
-                  We know winning isn’t everything. However, among the many awards we’ve received, we highlight the
-                  most prestigious and respected among international design communities: the{" "}
-                  <a href="https://www.awwwards.com/cuberto/" target="_blank" rel="noopener noreferrer">
-                    Awwwards
-                  </a>{" "}
-                  Agency of the Year trophy and the{" "}
-                  <a href="https://dribbble.com/cuberto" target="_blank" rel="noopener noreferrer">
-                    Dribbble
-                  </a>{" "}
-                  100K Club Member Award.
-                </p>
-              </SplitReveal>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <Preview lg>
-        <video src={media.video} autoPlay loop muted playsInline preload="metadata" />
-      </Preview>
-
-      <section className={cn(s.overview, s.noGrid)} id="partners">
-        <Container size="lg">
-          <Header className={s.header}>
-            We work with
-            <Br /> people from all
-            <Br /> over the world
-          </Header>
-          <InView className={s.logos} shownClassName={s.logosShown}>
-            {partners.map((p, i) => (
-              <div
-                key={p.file}
-                className={cn(s.logo, p.desktopOnly && s.desktopOnly)}
-                style={{ "--i": i } as CSSProperties}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.src} alt={p.name} loading="lazy" />
-              </div>
-            ))}
-          </InView>
-        </Container>
-      </section>
-
       <section className={s.feedback}>
         <Container size="lg">
           <DrawDivider className={s.divider} />
@@ -202,20 +127,15 @@ export function About() {
       <Splitshow pair={splitshows[1]} />
 
       <SummaryList
-        id="benefits"
+        id="process"
         variant="inverseFill"
-        header={
-          <>
-            Benefits of
-            <Br /> working with us
-          </>
-        }
-        items={benefits.map((b) => ({
-          key: b.title,
-          icon: <BenefitIcon name={b.icon} />,
-          motion: b.motion,
-          title: b.title,
-          text: <p>{b.text}</p>,
+        header={copy.processHeader}
+        items={process.map((step) => ({
+          key: step.title,
+          icon: <BenefitIcon name={step.icon} />,
+          motion: step.motion,
+          title: step.title,
+          text: <p>{step.text}</p>,
         }))}
       />
 
@@ -224,33 +144,28 @@ export function About() {
         <div className={s.summaryContent}>
           <Container size="lg">
             <Header className={s.summaryHeader} stagger={0.2}>
-              Get to know us,
-              <br /> see what&apos;s up
+              {copy.historyHeader}
             </Header>
             <DrawDivider className={s.summaryDivider} />
             <div className={cn(s.summaryGrid, s.compact)}>
               <div className={s.summaryLeft}>
                 <div className={s.summaryCaption}>
-                  <h3>
-                    Get to know us,
-                    <br /> see what&apos;s up
-                  </h3>
+                  <h3>{copy.historyHeader}</h3>
                 </div>
               </div>
               <div className={s.summaryRight}>
                 <div className={s.info}>
                   <SplitReveal className={s.summaryText}>
-                    <p>
-                      Two brothers, Roman and Dmitri, founded the company in 2010. Initially, we were a small boutique
-                      studio developing designs for sites and mobile applications.
-                    </p>
-                    <p>
-                      Today, Cuberto has grown to a full-cycle agency with attested design expertise. We are the
-                      Awwwards Agency of the Year, are in the TOP 10 design agencies according to the most popular
-                      design communities in the world, receive international awards for our exceptional products,
-                      work with large companies all over the world, teach our own design courses, and gladly share our
-                      expertise with you.
-                    </p>
+                    {timeline.map((t) => (
+                      <p key={t.year}>
+                        <b>
+                          {t.year}
+                          {t.title ? ` · ${t.title}` : ""}
+                        </b>
+                        <br />
+                        {t.text}
+                      </p>
+                    ))}
                   </SplitReveal>
                 </div>
               </div>

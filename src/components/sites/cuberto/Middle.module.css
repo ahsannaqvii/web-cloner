@@ -41,6 +41,18 @@
   }
 }
 
+/* These images are filled edge to edge: shrink to the column instead of being cropped on phones. */
+.logosThree .logoImg img {
+  width: 100%;
+}
+
+/* Nine logos: three rows of three. */
+@media (width >= 768px) {
+  .logos.logosThree {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .logo {
   position: relative;
   display: block;
@@ -428,6 +440,21 @@
   margin: 2.4rem 0;
   background: currentColor;
   opacity: 0.2;
+}
+
+.name {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 130%;
+}
+
+.role {
+  display: block;
+  margin: 0.4rem 0 0;
+  font-size: 1.5rem;
+  line-height: 130%;
+  opacity: 0.55;
 }
 
 .testimonialLogo {

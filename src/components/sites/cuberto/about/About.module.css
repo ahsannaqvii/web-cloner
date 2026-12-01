@@ -37,6 +37,27 @@
   }
 }
 
+.lead {
+  max-width: 84rem;
+  margin: 3.2rem auto 0;
+  font-size: 2rem;
+  line-height: 130%;
+}
+
+@media (width >= 768px) {
+  .lead {
+    font-size: 2.4rem;
+    line-height: 120%;
+    text-align: center;
+  }
+}
+
+/* Bold lead-ins inside running text. */
+.text b,
+.summaryText b {
+  font-weight: 700;
+}
+
 /* ---------- PreviewSection ---------- */
 .preview {
   position: relative;
@@ -321,20 +342,20 @@
 
 @media (width >= 768px) {
   /* Counters rise 70px (2s expo.out) and fade in (1s), 0.1s apart. */
-.counter {
-  opacity: 0;
-  transform: translateY(70px);
-}
+  .counter {
+    opacity: 0;
+    transform: translateY(70px);
+  }
 
-.countersShown .counter {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) calc(var(--i) * 0.1s),
-    transform 2s var(--ease-out-expo) calc(var(--i) * 0.1s);
-}
+  .countersShown .counter {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) calc(var(--i) * 0.1s),
+      transform 2s var(--ease-out-expo) calc(var(--i) * 0.1s);
+  }
 
-.counterValue {
+  .counterValue {
     font-size: 6.4rem;
   }
 }
@@ -350,56 +371,6 @@
     margin-top: 2rem;
     font-size: 1.6rem;
   }
-}
-
-.logos {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 3rem 0.858rem;
-  margin-top: 5rem;
-}
-
-@media (width >= 768px) {
-  .logos {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 11rem;
-    margin-top: 15rem;
-  }
-}
-
-.logo {
-  width: 15.463rem;
-  height: 6.529rem;
-}
-
-@media (width >= 768px) {
-  .logo {
-    width: 24.421rem;
-    height: 10.311rem;
-  }
-}
-
-/* Logos fade in one after another once the grid scrolls into view. */
-.logo {
-  opacity: 0;
-  transition: opacity 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) calc(var(--i) * 0.1s);
-}
-
-.logosShown .logo {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo {
-    opacity: 1;
-    transition: none;
-  }
-}
-
-.logo img {
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 
 /* ---------- SplitshowSection ---------- */
@@ -593,16 +564,16 @@
 
 @media (width >= 768px) {
   /* Author line fades in over 2s. */
-.author {
-  opacity: 0;
-}
+  .author {
+    opacity: 0;
+  }
 
-.authorShown {
-  opacity: 1;
-  transition: opacity 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
+  .authorShown {
+    opacity: 1;
+    transition: opacity 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
 
-.authorName {
+  .authorName {
     font-size: 1.6rem;
   }
 }

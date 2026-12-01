@@ -1,4 +1,5 @@
 import { RevealHeading } from "./RevealHeading";
+import { home } from "./content";
 import { CtaButton, Container } from "./ui";
 import s from "./Top.module.css";
 
@@ -10,10 +11,8 @@ export function Top() {
     <>
       <section className={s.tophead}>
         <Container>
-          <RevealHeading as="h1" className={s.title} text="Digital design & development agency" />
-          <p className={s.text}>
-            We design and build digital products, brands and websites for companies ready to move beyond the ordinary.
-          </p>
+          <RevealHeading as="h1" className={s.title} text={home.title} />
+          <p className={s.text}>{home.intro}</p>
         </Container>
       </section>
 
@@ -51,13 +50,10 @@ export function Top() {
         <Container size="lg">
           <div className={s.grid}>
             <div className={s.left}>
-              <h2 className={s.caption}>What we do</h2>
+              <h2 className={s.caption}>{home.aboutCaption}</h2>
             </div>
             <div className={s.right}>
-              <p className={s.overviewText}>
-                Since 2010, we&apos;ve partnered with startups, scale-ups and global companies to design brands,
-                websites and digital products that combine beautiful visuals with measurable business results.
-              </p>
+              <p className={s.overviewText}>{home.about}</p>
             </div>
           </div>
         </Container>

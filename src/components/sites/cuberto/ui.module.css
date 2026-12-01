@@ -327,3 +327,17 @@
     transform: none;
   }
 }
+
+/* InfenitiLogo: `.logoOnDark` is revealed by the navbar's inverse mode. */
+.logoOnLight,
+.logoOnDark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.logoOnDark {
+  display: none;
+}

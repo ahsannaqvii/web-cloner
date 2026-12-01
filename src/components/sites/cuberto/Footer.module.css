@@ -165,8 +165,6 @@
   }
 }
 
-
-
 .bgrid {
   display: grid;
   gap: 6rem;
@@ -204,8 +202,6 @@
     line-height: 130%;
   }
 }
-
-
 
 .copy {
   display: inline-block;

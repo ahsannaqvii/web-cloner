@@ -17,8 +17,7 @@ export const projects = [
   {
     slug: "puntopago",
     name: "Punto Pago",
-    caption:
-      "Building a connected ecosystem where discovering, learning and buying wine feels effortless",
+    caption: "Building a connected ecosystem where discovering, learning and buying wine feels effortless",
     categories: ["app", "branding"],
     img: "puntopago.jpg",
     img2x: "puntopago@2x.jpg",
@@ -26,8 +25,7 @@ export const projects = [
   {
     slug: "find",
     name: "FIND real estate",
-    caption:
-      "Building a complete real estate brand and digital platform from the ground up",
+    caption: "Building a complete real estate brand and digital platform from the ground up",
     categories: ["web"],
     img: "find.jpg",
     img2x: "find@2x.jpg",
@@ -43,8 +41,7 @@ export const projects = [
   {
     slug: "daoway",
     name: "DaoWay",
-    caption:
-      "Turning an ambitious idea into a complete mobile product and brand from scratch",
+    caption: "Turning an ambitious idea into a complete mobile product and brand from scratch",
     categories: ["app"],
     img: "daoway.png",
     img2x: "daoway@2x.jpg",
@@ -52,8 +49,7 @@ export const projects = [
   {
     slug: "zelt",
     name: "Zelt",
-    caption:
-      "Designing a product that brings payroll, HR and IT together in one seamless experience",
+    caption: "Designing a product that brings payroll, HR and IT together in one seamless experience",
     categories: ["web", "branding"],
     img: "zelt.jpg",
     img2x: "zelt@2x.jpg",
@@ -61,8 +57,7 @@ export const projects = [
   {
     slug: "flipaclip",
     name: "FlipaClip",
-    caption:
-      "Bringing the creativity of millions of artists into an immersive web experience",
+    caption: "Bringing the creativity of millions of artists into an immersive web experience",
     categories: ["web"],
     img: "flipaclip.jpg",
     img2x: "flipaclip@2x.jpg",
@@ -70,8 +65,7 @@ export const projects = [
   {
     slug: "riyadh",
     name: "Riyadh",
-    caption:
-      "Creating a digital experience worthy of one of the world's fastest-growing capitals",
+    caption: "Creating a digital experience worthy of one of the world's fastest-growing capitals",
     categories: ["web", "app"],
     img: "riyadh.jpg",
     img2x: "riyadh@2x.jpg",
@@ -79,8 +73,7 @@ export const projects = [
   {
     slug: "qvino",
     name: "Qvino",
-    caption:
-      "Building a connected ecosystem where discovering, learning and buying wine feels effortless",
+    caption: "Building a connected ecosystem where discovering, learning and buying wine feels effortless",
     categories: ["app"],
     img: "qvino.jpg",
     img2x: "qvino@2x.jpg",
@@ -88,8 +81,7 @@ export const projects = [
   {
     slug: "potion",
     name: "Potion",
-    caption:
-      "Reimagining a B2B product through branding, storytelling and motion",
+    caption: "Reimagining a B2B product through branding, storytelling and motion",
     categories: ["web"],
     img: "potion.jpg",
     img2x: "potion@2x.jpg",
@@ -97,8 +89,7 @@ export const projects = [
   {
     slug: "cisco",
     name: "Cisco",
-    caption:
-      "Building a scalable design foundation for one of the world's technology leaders",
+    caption: "Building a scalable design foundation for one of the world's technology leaders",
     categories: ["branding"],
     img: "cisco.jpg",
     img2x: "cisco@2x.jpg",

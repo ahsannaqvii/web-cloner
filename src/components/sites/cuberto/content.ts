@@ -1,167 +1,175 @@
 export const ORIGIN = "https://cuberto.com";
 
+/** infeniti.io: only for pages with no local equivalent (careers, privacy policy). */
+export const INFENITI = "https://www.infeniti.io";
+export const CALENDLY = "https://calendly.com/infeniti-io/discovery-call";
+
 /** cuberto.com paths that have a local clone; every other link goes to the live site. */
 export const ROUTES = {
   home: "/",
   about: "/about",
   projects: "/projects",
   services: "/services",
+  contact: "/contact",
 } as const;
+
 const A = "/sites/cuberto";
 
+/** Navbar "Services" dropdown: Infeniti's service names on the closest local service page for now. */
 export const services = [
-  { title: "Digital Product Design", href: `${ROUTES.services}/product-design` },
-  { title: "Web Design & Development", href: `${ROUTES.services}/web-design-development` },
-  { title: "UX Research & UI Design", href: `${ROUTES.services}/ux-ui-design` },
-  { title: "Brand Identity", href: `${ORIGIN}/services/brand-identity/` },
-  { title: "Creative Development", href: `${ROUTES.services}/creative-development` },
+  { title: "Web and Application Development", href: `${ROUTES.services}/web-design-development` },
+  { title: "Custom SaaS Development", href: `${ROUTES.services}/product-design` },
+  { title: "AI Solutions & Automations", href: `${ROUTES.services}/creative-development` },
+  { title: "MVP Development", href: `${ROUTES.services}/ux-ui-design` },
+  { title: "Custom AI Solutions", href: `${ROUTES.services}/creative-development` },
 ];
 
 export const navLinks = [
   { title: "Projects", href: ROUTES.projects },
   { title: "About", href: ROUTES.about },
-  { title: "Blog", href: `${ORIGIN}/blog/` },
+  { title: "Careers", href: `${INFENITI}/career` },
 ];
 
+/** Homepage copy from infeniti.io (sections whose text is tied to images keep Cuberto's for now). */
+export const home = {
+  title: "Software Built Around Your Business",
+  intro: "Custom software for businesses that have outgrown off-the-shelf solutions.",
+  aboutCaption: "About Infeniti",
+  about:
+    "Infeniti builds custom enterprise software for complex businesses that have outgrown standard solutions. Combining product thinking, engineering, and business understanding, we create technology designed around your operations and built for long-term growth.",
+  logosHeader: "Trusted by Leading Clients",
+  whyCaption: "Why Infeniti",
+  why: "Built for businesses that expect more. Purpose-built software designed around complex workflows, teams and operational requirements.",
+};
+
+/** Homepage feature cards: Infeniti's four offerings (card background images unchanged). */
 export const features = [
   {
-    title: "Digital Product Design",
-    text: "We design digital products from early concepts to scalable systems. Combining product strategy, UX and interface design, we help startups and established companies turn complex ideas into clear, usable experiences.",
+    title: "Custom Business Software",
+    text: "Purpose-built software designed around your workflows, teams, and operational requirements.",
   },
   {
-    title: "Web Design & Development",
-    text: "We create marketing websites that explain products clearly, strengthen brands and support business growth. From structure and content to responsive design and development, every website is built around a specific goal.",
+    title: "Custom SaaS Replacement",
+    text: "Replace restrictive SaaS with software you own, control, and evolve as you grow.",
   },
   {
-    title: "UX Research & UI Design",
-    text: "We uncover how people use digital products and where their experience breaks down. Through research, user flows, wireframes and prototypes, we improve usability before moving into interface design.",
+    title: "Business Process Automation",
+    text: "Turn repetitive processes into automated workflows that reduce operational friction.",
   },
   {
-    title: "Brand Identity",
-    text: "We create visual identities that give companies a distinct and consistent presence. From typography and color to digital guidelines and campaign assets, every element is designed to work as one system.",
+    title: "AI & Executive Intelligence",
+    text: "Transform business data into intelligent dashboards, insights, and decision-making tools.",
   },
-  {
-    title: "Creative Development",
-    text: "We bring ambitious digital concepts to life through motion, 3D and interactive development. Using technologies such as WebGL, GSAP and modern JS frameworks, we build experiences that standard templates cannot deliver.",
-  },
-].map((f, i) => ({ ...f, href: services[i].href, bg: `${A}/features/${i + 1}.webp` }));
+].map((f, i) => ({ ...f, bg: `${A}/features/${i + 1}.webp` }));
 
+/** Infeniti's client logos from infeniti.io, in black (made by scripts/infeniti-client-logos.mjs). */
 export const logos = [
-  "mapbox",
-  "cisco",
-  "spark",
-  "tradingview",
-  "sca",
-  "puntopago",
-  "flipaclip",
-  "etihad",
-  "raiffeisen",
-  "ikea",
-  "mcdonalds",
-  "housing",
-].map((name) => ({
-  name,
-  src: `${A}/logos/${name}.svg`,
-  href: ["cisco", "sca", "puntopago", "flipaclip"].includes(name) ? `${ROUTES.projects}/${name}` : undefined,
-}));
+  "Artistic Milliners",
+  "Zehenify",
+  "Routify",
+  "Padel Bazaar",
+  "Sync",
+  "Cone Denim",
+  "SFI",
+  "ArtMill",
+  "Karim & Co.",
+].map((name, i) => ({ name, src: `/sites/infeniti/clients/client-${i + 1}-dark.png`, href: undefined }));
 
-type Project = { slug: string; caption: string; sm?: boolean; ext?: string };
+type Project = { slug: string; caption: string; sm?: boolean; ext?: string; media?: string };
 
-const project = ({ slug, caption, sm, ext = "jpg" }: Project) => ({
+/** `media` points a card at its own cover + loop (`<media>.jpg` / `<media>.mp4`) instead of Cuberto's. */
+const project = ({ slug, caption, sm, ext = "jpg", media }: Project) => ({
   slug,
   caption,
   sm: Boolean(sm),
-  img: `${A}/projects/${slug}.${ext}`,
-  video: `${A}/projects/${slug}.mp4`,
+  img: media ? `${media}.jpg` : `${A}/projects/${slug}.${ext}`,
+  video: media ? `${media}.mp4` : `${A}/projects/${slug}.mp4`,
   href: `${ROUTES.projects}/${slug}`,
 });
 
+/** Five cards with Infeniti's captions (reading order across the two columns); images are Cuberto's. */
 export const workColumns = [
   [
-    { slug: "puntopago", caption: "Building a connected ecosystem where discovering, learning and buying wine feels effortless" },
-    { slug: "sca", caption: "Modernizing the digital presence of a nationwide industry leader" },
-    { slug: "flipaclip", caption: "Bringing the creativity of millions of artists into an immersive web experience", sm: true },
-    { slug: "zelt", caption: "Designing a product that brings payroll, HR and IT together in one seamless experience" },
-    { slug: "cisco", caption: "Building a scalable design foundation for one of the world's technology leaders", sm: true },
+    {
+      slug: "puntopago",
+      caption: "Enterprise quality inspection software for garment manufacturing",
+      media: "/sites/infeniti/projects/quality-inspection",
+    },
+    {
+      slug: "sca",
+      caption: "Mental health practice management software for therapists and psychologists",
+      media: "/sites/infeniti/projects/mental-health",
+    },
+    {
+      slug: "flipaclip",
+      caption: "On-demand services marketplace connecting skilled women with customers",
+      sm: true,
+      media: "/sites/infeniti/projects/services-marketplace",
+    },
   ],
   [
-    { slug: "find", caption: "Building a complete real estate brand and digital platform from the ground up" },
-    { slug: "daoway", caption: "Turning an ambitious idea into a complete mobile product and brand from scratch", sm: true, ext: "png" },
-    { slug: "riyadh", caption: "Creating a digital experience worthy of one of the world's fastest-growing capitals", sm: true },
-    { slug: "qvino", caption: "Building a connected ecosystem where discovering, learning and buying wine feels effortless" },
-    { slug: "potion", caption: "Reimagining a B2B product through branding, storytelling and motion", sm: true },
+    {
+      slug: "find",
+      caption: "AI-powered driving test practice app with location-based mock sessions",
+      media: "/sites/infeniti/projects/driving-practice",
+    },
+    {
+      slug: "daoway",
+      caption: "Online marketplace for buying and selling padel rackets",
+      sm: true,
+      media: "/sites/infeniti/projects/padel-marketplace",
+    },
   ],
 ].map((col) => col.map(project));
 
+/** Infeniti's client feedback, verbatim from infeniti.io. Shown with name and role (no logos). */
 export const testimonials = [
   {
-    logo: "zelt",
-    text: "Cuberto completed a rebranding of our company website zelt.app. The quality of the team's work exceeded my expectations, and since completion we have won a number of awards, including the Site of Day awwward.",
+    name: "Ariz Razi",
+    role: "Director Quality, Artistic Milliners",
+    text: "An excellent experience from start to finish. The project was delivered ahead of schedule, with a smooth and well-managed execution. We are very satisfied with the outcome and look forward to building a long-term technology partnership.",
   },
   {
-    logo: "loanpro",
-    text: "We worked with the Cuberto team over a several month project on a complete website rehaul, that included new copy, design, and code. Several things stood out in our interaction with Cuberto.",
+    name: "Meeran Rizwan",
+    role: "Co-Founder, Dragon Fruit Farms",
+    text: "I recently hired Infeniti to design a logo for my company, and I am thoroughly impressed with the results. The team at Infeniti understood my vision and translated it into a logo that perfectly represents my brand. Their professionalism, creativity, and attention to detail exceeded my expectations. I highly recommend Infeniti to anyone looking for top-notch design services.",
   },
   {
-    logo: "potion",
-    text: "Cuberto was engaged in developing our website and additional marketing materials, including theming and various creative assignments. Their efforts were highly satisfactory, and we were impressed with the Cuberto team's collaborative approach.",
+    name: "Waqar Ali",
+    role: "Founder, Zehenify",
+    text: "The project was delivered to an exceptional standard, with clear and consistent communication throughout the entire process. Everything remained well organized from start to finish, resulting in a smooth engagement and an excellent final outcome. We look forward to working together again.",
   },
   {
-    logo: "livespot",
-    text: "I'd like to extend a heartfelt gratitude to the Cuberto team for their exceptional support throughout the website development process. Your responsiveness to our requests has been invaluable, and we're thrilled with the end result.",
+    name: "Muzzammil Akram",
+    role: "Chief Operating Officer (CEO), SEO Masterz",
+    text: "The team went above and beyond throughout the engagement, delivering ahead of schedule and giving us valuable additional time. Their support continued well beyond delivery, making the overall experience exceptional.",
   },
   {
-    logo: "sca",
-    text: "We had a great experience working with Cuberto on our website redesign project. Their team brought a strong mix of creativity, technical skill and strategic thinking to the project.",
-  },
-].map((t) => ({ ...t, logoSrc: `${A}/testimonials/${t.logo}.svg` }));
-
-export const posts = [
-  {
-    category: "Website Redesign",
-    title: "How to Structure a B2B Website",
-    date: "11/23/2026",
-    img: `${A}/blog/b2b-website.webp`,
-    href: `${ORIGIN}/blog/how-to-structure-a-b2b-website/`,
-  },
-  {
-    category: "Website Redesign",
-    title: "How Product Design Evolves with Your Business",
-    date: "10/29/2026",
-    img: `${A}/blog/product-design.webp`,
-    href: `${ORIGIN}/blog/how-product-design-evolves-with-your-business/`,
-  },
-  {
-    category: "AI",
-    title: "AI Website Builders vs Custom Development: What Should You Choose?",
-    date: "10/15/2026",
-    img: `${A}/blog/ai-builders.webp`,
-    href: `${ORIGIN}/blog/ai-website-builders-vs-custom-development/`,
+    name: "Khadeeja",
+    role: "Founder, Routify",
+    text: "Our project with Infeniti ran over several months, and they remained consistent and reliable throughout. They met deadlines, welcomed feedback, understood our requirements well, and were always willing to offer their own perspective when needed. We especially appreciated their support with last-minute changes and would happily recommend them.",
   },
 ];
 
+/** Homepage FAQ: from infeniti.io/service, plus the services and quick-MVP questions. */
 export const faqs: { q: string; a: string[] }[] = [
   {
-    q: "What does the typical website redesign or revamp process look like?",
+    q: "What services does Infeniti provide?",
     a: [
-      "Every project starts with understanding your business, users and goals. Before designing anything, we analyze your current website, identify pain points and define opportunities for improvement.",
-      "Our typical process includes Discovery, UX research, information architecture, wireframing, UI design, prototyping, development, QA and launch. Throughout the project, you'll have full visibility into progress, regular design reviews and direct communication with our team.",
-      "Whether it's a landing page or a large enterprise platform, our goal is always the same: create a website that looks exceptional, performs flawlessly and helps your business grow.",
+      "We design and build purpose-built software around complex workflows and operational requirements. Our services are web and application development, custom SaaS development, MVP development, and AI solutions and automations.",
+      "This covers custom business software, replacing restrictive SaaS with software you own, automating repetitive processes, and turning business data into dashboards and insights that support decisions.",
     ],
   },
   {
-    q: "What services does Cuberto provide?",
+    q: "When should we consider custom software instead of SaaS?",
     a: [
-      "We offer end-to-end digital design and development services, allowing our clients to work with a single experienced team from strategy to launch.",
-      "Depending on your needs, we can help with brand identity, UX research, product strategy, user experience design, interface design, motion design, frontend and backend development, CMS implementation, performance optimization and ongoing support.",
-      "Some clients come to us for a single landing page, while others trust us to build complete digital products from the ground up. We adapt our process to every project while maintaining the same level of quality throughout.",
+      "Custom software makes sense when standard tools no longer fit your workflows, require constant workarounds, or limit how the business operates. We assess the business case first and recommend custom development only where it creates clear long-term value.",
     ],
   },
   {
-    q: "Do you build websites using Webflow or custom code?",
+    q: "How long does it take to build an MVP?",
     a: [
-      "Both. We choose the technology based on your business goals rather than forcing every project into the same stack.",
-      "For marketing websites that require easy content management and fast delivery, Webflow can be a great solution. For more complex products, custom interactions, advanced animations, CMS integrations or scalable platforms, we usually build custom websites using modern technologies like Astro, Next.js, React, GSAP and headless CMS solutions such as Strapi.",
+      "Our MVP development process runs in six steps: discovery, architecture planning, sprint-based development, quality assurance, launch, and iteration. We complete this entire cycle in 8 to 12 weeks. Every step is mapped out before we write a single line of code.",
     ],
   },
   {
@@ -173,49 +181,42 @@ export const faqs: { q: string; a: string[] }[] = [
     ],
   },
   {
-    q: "Which CMS do you recommend?",
+    q: "Can Infeniti integrate with software we already use?",
     a: [
-      "There isn't a single CMS that's right for every project. The best choice depends on your content structure, editorial workflow, scalability requirements and technical needs.",
-      "For simple marketing websites, platforms like Webflow or WordPress can work well. For more complex websites and digital products, we often recommend headless CMS solutions like Strapi, which provide greater flexibility, performance and long-term scalability.",
-      "We'll help you choose the solution that best fits your project rather than recommending a platform simply because it's popular.",
+      "Yes. We start by mapping the systems already critical to your operations and identifying how data needs to move between them. From ERPs and CRMs to payment platforms, internal databases, and third-party APIs, integrations are designed as part of the system architecture.",
     ],
   },
   {
-    q: "Do you work on fixed-price projects or Time & Materials?",
+    q: "Who owns the software you build?",
     a: [
-      "Both pricing models are available. For projects with a clearly defined scope, timeline and deliverables, a fixed-price model provides predictable budgeting and milestones.",
-      "For evolving products, startups or long-term partnerships, Time & Materials offers greater flexibility, allowing priorities to change as the project grows.",
+      "The client owns the source code once the project is completed and final delivery has been made. We hand over the codebase, repositories, documentation, and agreed project assets, giving your team full control over the software going forward.",
     ],
   },
   {
-    q: "Do you offer SEO services?",
+    q: "What happens if we stop working together?",
     a: [
-      "Yes. We build every website following technical SEO best practices, including semantic HTML, clean code, optimized performance, structured metadata, accessibility, Core Web Vitals and search engine indexing.",
-      "If you need a broader SEO strategy, we can also help with technical audits, content recommendations, site architecture, keyword research and ongoing optimization together with trusted SEO specialists.",
+      "We build so that another capable engineering team can take over without rebuilding the product from scratch. Code, repositories, infrastructure access, and technical documentation remain structured and transferable—long-term partnerships should come from value, not technical dependency.",
     ],
   },
   {
-    q: "My website has poor PageSpeed scores. Can you help improve them?",
+    q: "How will our existing data be migrated to the new software?",
     a: [
-      "Absolutely. Low PageSpeed scores are usually caused by a combination of factors rather than a single issue. We begin with a technical audit to identify bottlenecks such as unoptimized images, excessive JavaScript, render-blocking resources, inefficient third-party scripts, poor caching or server configuration.",
-      "Based on our findings, we optimize both the frontend and backend, improve loading strategies, implement modern image formats, reduce unnecessary code, fine-tune Core Web Vitals and configure CDN and caching where appropriate.",
-      "In many cases, these improvements lead not only to better PageSpeed scores but also to faster user experiences, higher conversion rates and improved SEO performance.",
+      "We start by mapping the existing and target data models through ERDs, then define schema mappings, transformations, and migration rules. Data pipelines are built and tested for integrity before cutover, with reconciliation checks to ensure records move accurately between systems.",
     ],
   },
 ];
 
 export const footerNav = [
-  { title: "Services", href: `${ORIGIN}/services/` },
-  { title: "Blog", href: `${ORIGIN}/blog/` },
-  { title: "Projects", href: ROUTES.projects },
-  { title: "Workflow", href: "https://hello.cuberto.com/" },
+  { title: "Home", href: ROUTES.home },
   { title: "About", href: ROUTES.about },
-  { title: "Contacts", href: `${ORIGIN}/contacts/` },
+  { title: "Projects", href: ROUTES.projects },
+  { title: "Services", href: `${ROUTES.services}/product-design` },
+  { title: "Careers", href: `${INFENITI}/career` },
+  { title: "Contact", href: ROUTES.contact },
 ];
 
 export const socials = [
-  { name: "Dribbble", href: "https://dribbble.com/cuberto" },
-  { name: "GitHub", href: "https://github.com/Cuberto" },
-  { name: "YouTube", href: "https://www.youtube.com/channel/UCzestFrXpwSGCfcbO2pObwQ" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/company/cuberto" },
+  { name: "Facebook", href: "https://www.facebook.com/infenitiofficial/" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/infeniti" },
+  { name: "Instagram", href: "https://www.instagram.com/infeniti.io/" },
 ] as const;
