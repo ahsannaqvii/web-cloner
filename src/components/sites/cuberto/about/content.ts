@@ -1,21 +1,24 @@
-const A = "/sites/cuberto/about";
+/** Team and office photos from infeniti.io (about, home and career pages). */
+const A = "/sites/infeniti/about";
 
 export const media = {
-  hero: `${A}/screenshot-1.jpg`,
-  office: `${A}/screenshot-2.jpg`,
+  hero: `${A}/team-lounge.jpg`,
+  office: `${A}/meeting-room.jpg`,
 };
 
+type SplitImage = { src: string; src2x?: string; sm: boolean };
+
 /** Two-column staggered photo pairs (SplitshowSection). `sm` = square crop, otherwise 1:1.248 portrait. */
-export const splitshows = [
+export const splitshows: [SplitImage, SplitImage][] = [
   [
-    { src: `${A}/split-3.jpg`, src2x: `${A}/split-3@2x.jpg`, sm: true },
-    { src: `${A}/split-2.jpg`, src2x: `${A}/split-2@2x.jpg`, sm: false },
+    { src: `${A}/laptop-review.jpg`, sm: true },
+    { src: `${A}/team-discussion.jpg`, sm: false },
   ],
   [
-    { src: `${A}/split-5.jpg`, src2x: `${A}/split-5@2x.jpg`, sm: true },
-    { src: `${A}/split-6.jpg`, src2x: `${A}/split-6@2x.jpg`, sm: true },
+    { src: `${A}/pair-laptop.jpg`, sm: true },
+    { src: `${A}/report-review.jpg`, sm: true },
   ],
-] as const;
+];
 
 /** About page copy, from infeniti.io/about. */
 export const copy = {
@@ -42,7 +45,7 @@ export const pillars = [
 export const counters = [
   { value: "40", unit: "+", title: "clients served" },
   { value: "85", unit: "+", title: "projects delivered" },
-  { value: "08", unit: "\u00a0years", title: "of experience" },
+  { value: "10", unit: "\u00a0years", title: "of experience" },
 ];
 
 export const process = [

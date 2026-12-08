@@ -11,6 +11,8 @@ so the card's still and its video line up when hover starts.
 | `Zehenify` | Mental health practice management software… | `public/zehenify/` (doctor mockup + 4 desktop screens) |
 | `Padel` | Online marketplace for buying and selling padel rackets | `public/padel/` (court mockup, shelf photo, website hero) |
 | `Services` | On-demand services marketplace connecting skilled women… | `public/services/gigs.webp` (single mockup) |
+| `Mvp` | Homepage banner, "From Idea to MVP" (1280×720, 12 s) | none (drawn in code) |
+| `Automation` | Homepage banner, "AI Solutions & Automations" (1280×720, 12 s) | none (drawn in code) |
 
 - `Inspection`: columns of phones on a tilted plane. `COLUMNS` in `src/Inspection.tsx`
   sets the screens. Keep 2 per column, which keeps the loop seamless.
@@ -22,6 +24,8 @@ so the card's still and its video line up when hover starts.
 - `Padel` (8 s, square): court mockup push-in → shelf tilt with pop-up listing tags
   (`TAGS` in `src/Padel.tsx`, positioned in shelf-photo pixels) → website hero pan → court.
 - `Services` (6 s, square): one mockup with a slow breathing zoom/float and a light sheen
+- `Mvp` (12 s, 16:9): an app window is sketched, designed, built and launched while a timeline runs Week 01 → 12; poster is frame 300
+- `Automation` (12 s, 16:9): inputs (email, form, sheet, invoice, chat) pulse through an AI agent node into actions that light up; eight pulses per loop on a 360-frame cycle, so it loops seamlessly; poster is frame 120
   across the phone screen. `BG` is the mockup's backdrop colour, used to fill the sides.
 
 ```bash
@@ -33,6 +37,8 @@ npm run build:driving     # -> public/sites/infeniti/projects/driving-practice.{
 npm run build:zehenify    # -> public/sites/infeniti/projects/mental-health.{mp4,jpg}
 npm run build:padel       # -> public/sites/infeniti/projects/padel-marketplace.{mp4,jpg}
 npm run build:services    # -> public/sites/infeniti/projects/services-marketplace.{mp4,jpg}
+npm run build:mvp         # -> public/sites/infeniti/banner/idea-to-mvp.{mp4,jpg}
+npm run build:automation  # -> public/sites/infeniti/banner/ai-automation.{mp4,jpg}
 ```
 
 Cards point at these files via `media` in `src/components/sites/cuberto/content.ts`.

@@ -14,7 +14,8 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <>
+    // Infeniti's brand colours, on the homepage only for now (see .theme-infeniti in globals.css).
+    <div className="theme-infeniti">
       <SmoothScroll />
       <Cursor />
       <Navbar />
@@ -24,6 +25,6 @@ export default function Home() {
         <Middle />
         <Bottom />
       </main>
-    </>
+    </div>
   );
 }

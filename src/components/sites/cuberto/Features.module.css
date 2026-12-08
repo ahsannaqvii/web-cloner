@@ -36,7 +36,7 @@
   overflow: hidden;
   padding: 3rem;
   border-radius: 2rem;
-  color: color-mix(in srgb, #fff calc(var(--p) * 100%), #000);
+  color: color-mix(in srgb, var(--c-paper) calc(var(--p) * 100%), var(--c-ink));
 }
 
 @media (width >= 768px) {
@@ -49,7 +49,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: color-mix(in srgb, #000 calc(var(--p) * 100%), #eee);
+  background: color-mix(in srgb, var(--c-ink) calc(var(--p) * 100%), var(--c-fade));
 }
 
 .bg {
@@ -83,6 +83,7 @@
   object-fit: cover;
   object-position: bottom center;
   vertical-align: top;
+  filter: var(--c-art-filter);
 }
 
 .head {

@@ -458,9 +458,9 @@
   .links {
     gap: 3rem;
     padding: 3rem;
-    border: 1px solid #f1f3fa;
+    border: 1px solid var(--c-tile);
     border-radius: 1rem;
-    color: #000;
+    color: var(--c-ink);
     background: rgb(255 255 255 / 0.95);
     backdrop-filter: blur(5px);
     font-weight: 500;
@@ -514,7 +514,7 @@
 /* Inverse header over a dark first section (service pages), desktop and not yet fixed. */
 @media (width >= 768px) {
   .inverse:not(.fixed) .navs {
-    color: #fff;
+    color: var(--c-paper);
   }
 
   .inverse:not(.fixed) .logo img:first-child {
@@ -526,7 +526,7 @@
   }
 
   .inverse:not(.fixed) .action {
-    color: #000 !important;
-    background: #fff !important;
+    color: var(--c-ink) !important;
+    background: var(--c-paper) !important;
   }
 }

@@ -7,7 +7,7 @@ import { SplitReveal } from "./SplitReveal";
 import { Container, MoreButton } from "./ui";
 import s from "./Features.module.css";
 
-type FeatureItem = { title: string; text: string; bg: string; href?: string };
+type FeatureItem = { title: string; text: string; bg: string; href?: string; cta?: string };
 
 /**
  * FeatureSection: cards that darken one after another as they scroll up (scroll-scrubbed on
@@ -116,7 +116,7 @@ export function Features({ header, items = homeFeatures }: { header?: string; it
                   <p className={s.text}>{f.text}</p>
                   {f.href && (
                     <div className={s.action}>
-                      <MoreButton href={f.href}>Explore</MoreButton>
+                      <MoreButton href={f.href}>{f.cta ?? "Explore"}</MoreButton>
                     </div>
                   )}
                 </div>

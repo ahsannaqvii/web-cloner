@@ -67,7 +67,10 @@ export function Navbar({ inverse = false }: { inverse?: boolean }) {
                   <div className={s.title}>Menu</div>
                   <div className={s.navs}>
                     <div
-                      className={cn(s.nav, pathname.startsWith(`${ROUTES.services}/`) && s.current)}
+                      className={cn(
+                        s.nav,
+                        (pathname === ROUTES.services || pathname.startsWith(`${ROUTES.services}/`)) && s.current,
+                      )}
                       onMouseEnter={() => setServicesOpen(true)}
                       onMouseLeave={() => setServicesOpen(false)}
                     >
@@ -85,6 +88,13 @@ export function Navbar({ inverse = false }: { inverse?: boolean }) {
                       <div className={s.dropdown}>
                         <div className={s.dropdownContent}>
                           <div className={s.links}>
+                            <SmartLink
+                              href={ROUTES.services}
+                              aria-current={pathname === ROUTES.services ? "page" : undefined}
+                              onClick={() => setOpen(false)}
+                            >
+                              All Services
+                            </SmartLink>
                             {services.map((item) => (
                               <SmartLink
                                 key={item.title}

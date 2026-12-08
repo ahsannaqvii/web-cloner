@@ -137,8 +137,8 @@
 }
 
 .fill {
-  color: #fff;
-  background: #000;
+  color: var(--c-btn-fg);
+  background: var(--c-btn-bg);
   transition:
     transform 0.3s,
     color 0.4s,
@@ -146,8 +146,8 @@
 }
 
 .fill.inverse {
-  color: #000;
-  background: #fff;
+  color: var(--c-ink);
+  background: var(--c-paper);
 }
 
 .border {
@@ -201,13 +201,16 @@
 
 .cta .roll > span::after {
   top: 110%;
-  color: #fff;
+  color: var(--c-paper);
   transform: none;
 }
 
-.fill:not(.inverse) .roll > span::after,
+.fill:not(.inverse) .roll > span::after {
+  color: var(--c-btn-bg);
+}
+
 .inverse:not(.fill) .roll > span::after {
-  color: #000;
+  color: var(--c-ink);
 }
 
 @media (pointer: fine) {

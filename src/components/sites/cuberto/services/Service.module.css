@@ -202,6 +202,22 @@
   object-position: center bottom;
 }
 
+/* Linked cards (the /services overview): artwork eases up on hover. */
+.bentoLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bentoLink .bentoMedia img {
+  transition: scale 1s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .bentoLink:hover .bentoMedia img {
+    scale: 1.04;
+  }
+}
+
 .bentoInfo {
   padding: 3rem;
 }

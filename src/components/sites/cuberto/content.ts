@@ -15,7 +15,7 @@ export const ROUTES = {
 
 const A = "/sites/cuberto";
 
-/** Navbar "Services" dropdown: Infeniti's service names on the closest local service page for now. */
+/** Navbar "Services" dropdown: Infeniti's service names (pages in services/infeniti.ts). */
 export const services = [
   { title: "Web and Application Development", href: `${ROUTES.services}/web-design-development` },
   { title: "Custom SaaS Development", href: `${ROUTES.services}/product-design` },
@@ -210,7 +210,7 @@ export const footerNav = [
   { title: "Home", href: ROUTES.home },
   { title: "About", href: ROUTES.about },
   { title: "Projects", href: ROUTES.projects },
-  { title: "Services", href: `${ROUTES.services}/product-design` },
+  { title: "Services", href: ROUTES.services },
   { title: "Careers", href: `${INFENITI}/career` },
   { title: "Contact", href: ROUTES.contact },
 ];

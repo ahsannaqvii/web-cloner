@@ -87,7 +87,7 @@
   height: 20.8rem;
   padding: 3rem;
   border-radius: 2rem;
-  background: #f1f3fa;
+  background: var(--c-tile);
   transition: background 0.4s;
 }
 
@@ -108,7 +108,7 @@
 }
 
 .highlighted {
-  background: #e3f5f3;
+  background: var(--c-tile-alt);
 }
 
 .tileIcon svg {
@@ -159,13 +159,13 @@
 /* ---------- Dark rounded section (FAQ) ---------- */
 .dark {
   position: relative;
-  color: #fff;
+  color: var(--c-paper);
 }
 
 .fill {
   position: absolute;
   inset: 0;
-  background: #000;
+  background: var(--c-ink);
 }
 
 @media (width >= 768px) {

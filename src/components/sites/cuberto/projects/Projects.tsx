@@ -41,7 +41,42 @@ function useBatchReveal(root: React.RefObject<HTMLElement | null>, deps: unknown
   }, [root, deps]);
 }
 
-/** cuberto.com/projects — "Our projects" heading, category filters and the project grid. */
+/** Cover that cross-fades to its looping video on hover (pointer devices), like the homepage cards. */
+function ProjectCard({ project: p }: { project: (typeof projects)[number] }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const play = () => {
+    const v = video.current;
+    if (!v || !matchMedia("(pointer: fine)").matches) return;
+    v.currentTime = 0;
+    void v.play().catch(() => {});
+  };
+  const stop = () => video.current?.pause();
+
+  return (
+    <SmartLink
+      href={p.href}
+      className={s.card}
+      data-cursor="icon"
+      onPointerEnter={play}
+      onPointerLeave={stop}
+    >
+      <span className={s.preview}>
+        <span className={cn(s.media, s.mediaImage)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.img} alt={p.caption} loading="lazy" />
+        </span>
+        <span className={cn(s.media, s.mediaVideo)}>
+          <video ref={video} src={p.video} muted loop playsInline preload="none" />
+        </span>
+      </span>
+      <span className={s.caption}>
+        <b>{p.name}</b> – {p.caption}
+      </span>
+    </SmartLink>
+  );
+}
+
+/** cuberto.com/projects layout with infeniti.io/work projects: heading, category filters and the project grid. */
 export function Projects() {
   const [active, setActive] = useState<FilterId>("all");
   const [shown, setShown] = useState<FilterId>("all");
@@ -84,12 +119,9 @@ export function Projects() {
       <Container size="lg">
         <div className={s.header}>
           <SplitReveal as="h1" stagger={0.1} shown={entered}>
-            Our projects
+            Our best works
           </SplitReveal>
         </div>
-        <SplitReveal className={s.text} shown={entered}>
-          <p>We help bring ideas to life and create digital products that work.</p>
-        </SplitReveal>
 
         <InView className={s.filters} shownClassName={s.filtersShown} shown={entered}>
           {filters.map((f, i) => (
@@ -113,23 +145,7 @@ export function Projects() {
         <div ref={list} key={shown} className={cn(s.items, fading && s.itemsFading)}>
           {visible.map((p) => (
             <div key={p.slug} className={s.item} data-card>
-              <SmartLink href={p.href} className={s.card} data-cursor="icon">
-                <span className={s.preview}>
-                  <span className={s.media}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={p.img}
-                      srcSet={`${p.img2x} 2x`}
-                      alt={p.caption}
-                      loading="lazy"
-                      style={p.objectPosition ? { objectPosition: p.objectPosition } : undefined}
-                    />
-                  </span>
-                </span>
-                <span className={s.caption}>
-                  <b>{p.name}</b> – {p.caption}
-                </span>
-              </SmartLink>
+              <ProjectCard project={p} />
             </div>
           ))}
         </div>

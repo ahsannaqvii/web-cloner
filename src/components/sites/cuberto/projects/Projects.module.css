@@ -26,22 +26,6 @@
   }
 }
 
-.text {
-  max-width: 84rem;
-  margin: 3.2rem auto 0;
-  font-size: 2rem;
-  line-height: 130%;
-  letter-spacing: 0.02em;
-}
-
-@media (width >= 768px) {
-  .text {
-    font-size: 2.4rem;
-    line-height: 120%;
-    text-align: center;
-  }
-}
-
 /* ---------- Filters ---------- */
 .filters {
   overflow: auto;
@@ -187,16 +171,23 @@
   height: 100%;
 }
 
-.media img {
+.media img,
+.media video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+/* Hover loop, shown only on pointer devices (same cross-fade as the homepage work cards). */
+.mediaVideo {
+  display: none;
+}
+
 @media (pointer: fine) {
   .preview,
-  .media img {
+  .media img,
+  .media video {
     transition: transform 1.2s var(--ease-out-expo);
   }
 
@@ -204,8 +195,34 @@
     transform: scale(0.98);
   }
 
-  .card:hover .media img {
+  .card:hover .media img,
+  .card:hover .media video {
     transform: scale(1.05);
+  }
+
+  .mediaImage {
+    transition:
+      opacity 0.4s,
+      transform 0.6s;
+  }
+
+  .card:hover .mediaImage {
+    opacity: 0;
+    transform: scale(1.05);
+    transition-delay: 0.2s, 0s;
+  }
+
+  .mediaVideo {
+    display: block;
+    opacity: 0;
+    transition:
+      opacity 0.4s,
+      transform 0.6s;
+  }
+
+  .card:hover .mediaVideo {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
   }
 }
 

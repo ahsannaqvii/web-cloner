@@ -22,7 +22,7 @@ function Splitshow({ pair }: { pair: (typeof splitshows)[number] }) {
               <div className={cn(s.splitPreview, img.sm && s.splitSm)}>
                 <Parallax className={s.splitMedia} shownClassName={s.splitMediaShown}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.src} srcSet={`${img.src2x} 2x`} alt="" loading="lazy" />
+                  <img src={img.src} srcSet={img.src2x && `${img.src2x} 2x`} alt="" loading="lazy" />
                 </Parallax>
               </div>
             </div>

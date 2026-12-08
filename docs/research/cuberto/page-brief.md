@@ -42,12 +42,9 @@ Every asset was downloaded from cuberto.com.
 - The outro background.
 - The Suisse Intl regular and medium web fonts.
 
-`public/sites/cuberto/about/` holds the About page assets:
+The About page's Cuberto photos, video and partner logos have been removed. It now uses six
+team and office photos from infeniti.io in `public/sites/infeniti/about/` (single resolution).
 
-- 2 office photos (1920×1080).
-- The office video `screenshot-3.mp4`.
-- 4 split photos at 1x and 2x.
-- 9 partner logo SVGs.
 - The long-arrow cursor icon, from `/assets/sprites/svgsprites.svg`, inlined in `Cursor.tsx`.
 
 No dummy content was needed.
@@ -123,7 +120,7 @@ Brand Identity (`/services/brand-identity/`) was not requested, and its links st
 
 How the pages are built:
 
-- `scripts/cuberto-services.py` parses the pages into `services/services.json` and, with `--download`, saves their 57 images (1.5 MB) to `public/sites/cuberto/services/`.
+- `scripts/cuberto-services.py` (since removed) parsed the pages into `services/services.json` (also removed; the pages now use Infeniti content) and saved their images to `public/sites/cuberto/services/`.
 - `services/ServicePage.tsx` renders the data.
 
 Homepage components reused, now configurable:

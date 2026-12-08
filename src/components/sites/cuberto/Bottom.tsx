@@ -58,7 +58,7 @@ const tiles = [
         />
       </svg>
     ),
-    value: "08",
+    value: "10",
     small: "Years of Experience",
   },
   {

@@ -6,8 +6,9 @@ import { Projects } from "@/components/sites/cuberto/projects/Projects";
 import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
 
 export const metadata: Metadata = {
-  title: "Our projects | Cuberto",
-  description: "We help bring ideas to life and create digital products that work.",
+  title: "Work - Building Software Around Your Business",
+  description:
+    "Selected Infeniti projects: Padel Bazaar, Artic Audit, FindHer, Zehenify and Routify.",
 };
 
 export default function CubertoProjects() {

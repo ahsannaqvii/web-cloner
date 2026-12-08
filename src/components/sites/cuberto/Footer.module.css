@@ -6,8 +6,8 @@
   justify-content: center;
   height: 55.4rem;
   overflow: hidden;
-  color: #fff;
-  background: #000;
+  color: var(--c-paper);
+  background: var(--c-ink);
   text-align: center;
 }
 
@@ -29,6 +29,7 @@
   height: 100%;
   object-fit: cover;
   object-position: top center;
+  filter: var(--c-art-filter);
 }
 
 .outroContent {
@@ -72,8 +73,8 @@
   position: relative;
   padding: 6rem 0;
   overflow: hidden;
-  color: #fff;
-  background: #000;
+  color: var(--c-paper);
+  background: var(--c-ink);
 }
 
 @media (width >= 768px) {

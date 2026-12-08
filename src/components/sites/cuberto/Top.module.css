@@ -54,7 +54,7 @@
   aspect-ratio: 355 / 400;
   overflow: hidden;
   border-radius: 2rem;
-  background: #000;
+  background: var(--c-ink);
   transform: translateZ(0);
 }
 
@@ -83,7 +83,7 @@
   justify-content: center;
   gap: 3rem;
   padding: 4rem 3rem;
-  color: #fff;
+  color: var(--c-paper);
   background: linear-gradient(90deg, #000000b0, #0000002e);
 }
 
