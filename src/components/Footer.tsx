@@ -43,7 +43,7 @@ export function Outro({
     <section className={s.outro}>
       <div className={s.outroBg} aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/sites/cuberto/outro-bg.jpg" alt="" loading="lazy" />
+        <img src="/cuberto/outro-bg.jpg" alt="" loading="lazy" />
       </div>
       <Container className={s.outroContent}>
         <RevealHeading className={s.outroHeader} text={header} />

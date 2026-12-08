@@ -67,7 +67,7 @@ export type Case = {
 
 /**
  * All 22 cuberto.com case studies, generated from the source pages by scripts/cuberto-cases.py.
- * Media lives in public/sites/cuberto/cases/<slug>/.
+ * Media lives in public/cuberto/cases/<slug>/.
  */
 export const cases = data as Case[];
 

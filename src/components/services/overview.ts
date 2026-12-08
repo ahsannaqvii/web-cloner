@@ -1,7 +1,7 @@
 import { services as navServices } from "../content";
 import type { Service } from "./content";
 
-const A = "/sites/cuberto/services";
+const A = "/cuberto/services";
 
 /** The local service page each Infeniti service links to (same mapping as the navbar dropdown). */
 const hrefFor = (title: string) => navServices.find((s) => s.title === title)?.href;

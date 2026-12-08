@@ -112,14 +112,12 @@ Framer pages and animated sites have focused inspection guidance for responsive 
 ```
 src/
   app/              # Next.js routes
-  components/       # React components
-    ui/             # shadcn/ui primitives
-    sites/<site>/   # Source-specific components and extracted SVGs
+  components/       # Site components (one folder per page area: about/, careers/, services/...)
   lib/utils.ts      # cn() utility
   types/            # TypeScript interfaces
   hooks/            # Custom React hooks
 public/
-  sites/<site>/     # Source-specific images, fonts, videos, and other assets
+  <site>/           # Source-specific images, fonts, videos, and other assets
 docs/
   research/<site>/  # Page brief, asset map, and inspection evidence
   design-references/ # Screenshots

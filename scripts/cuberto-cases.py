@@ -3,7 +3,7 @@
 Usage: python3 scripts/cuberto-cases.py <dir-with-slug.html-files>
 
 Each case study is a sequence of the site's section components (Tophead, Preview, Overview,
-Splitshow, Feedback, Nextcase). Media paths are rewritten to /sites/cuberto/cases/... and must
+Splitshow, Feedback, Nextcase). Media paths are rewritten to /cuberto/cases/... and must
 already exist under public/ (see docs/research/cuberto/page-brief.md).
 """
 
@@ -14,8 +14,8 @@ import re
 import sys
 from html.parser import HTMLParser
 
-PUBLIC = "public/sites/cuberto/cases"
-LOCAL = "/sites/cuberto/cases"
+PUBLIC = "public/cuberto/cases"
+LOCAL = "/cuberto/cases"
 VOID = {"br", "img", "source", "meta", "link", "input", "hr"}
 
 
@@ -277,9 +277,9 @@ def parse(path):
             if "data-cursor-video" in a.attrs:
                 case["nextMedia"] = {"type": "video", "src": local(a.attrs["data-cursor-video"])}
             else:
-                covers = "public/sites/cuberto/projects/covers"
+                covers = "public/cuberto/projects/covers"
                 name = next(f for f in os.listdir(covers) if f.startswith(case["next"] + "@2x."))
-                case["nextMedia"] = {"type": "image", "src": f"/sites/cuberto/projects/covers/{name}"}
+                case["nextMedia"] = {"type": "image", "src": f"/cuberto/projects/covers/{name}"}
         else:
             raise SystemExit(f"{path}: unknown section {kind}")
     return case

@@ -2,7 +2,7 @@ import { ROUTES } from "./content";
 import { CtaButton, Container, SmartLink } from "./ui";
 import s from "./Top.module.css";
 
-const V = "/sites/infeniti/banner";
+const V = "/infeniti/banner";
 
 /** Video banners (Cuberto's PreviewSection). Videos are built in video/cards ("Mvp", "Automation"). */
 export const banners = {

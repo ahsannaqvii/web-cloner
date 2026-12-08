@@ -55,7 +55,7 @@ export function PageTransition() {
       const a = (e.target as Element | null)?.closest?.("a");
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
       const url = new URL(a.href, location.href);
-      // Same-site page links only (not Next.js assets or files like /sites/.../x.pdf).
+      // Same-site page links only (not Next.js assets or files like /cuberto/.../x.pdf).
       if (url.origin !== location.origin || url.pathname.startsWith("/_next") || /\.\w+$/.test(url.pathname)) return;
       if (url.pathname === location.pathname) return; // same page (e.g. #hash): let it be
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

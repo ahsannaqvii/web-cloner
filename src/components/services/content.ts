@@ -54,7 +54,7 @@ export type Service = { slug: string; metaTitle: string; metaDescription: string
 
 /**
  * The four service pages: infeniti.io's content (see ./infeniti.ts) in the Cuberto layout.
- * Images live in public/sites/cuberto/services/.
+ * Images live in public/cuberto/services/.
  */
 export const services: Service[] = infenitiServices;
 

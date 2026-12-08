@@ -1,7 +1,7 @@
 /** infeniti.io/career and infeniti.io/career/<slug> copy, laid out in the site's About-page design. */
 import type { SplitImage } from "../about/parts";
 
-const A = "/sites/infeniti/career";
+const A = "/infeniti/career";
 
 export const careers = {
   title: ["Build your best career", "with Infeniti"],

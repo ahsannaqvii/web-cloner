@@ -119,9 +119,9 @@ export function InfenitiLogo() {
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={s.logoOnLight} src="/sites/infeniti/logo-dark.png" alt="" width={236} height={70} />
+      <img className={s.logoOnLight} src="/infeniti/logo-dark.png" alt="" width={236} height={70} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={s.logoOnDark} src="/sites/infeniti/logo.png" alt="" width={236} height={70} />
+      <img className={s.logoOnDark} src="/infeniti/logo.png" alt="" width={236} height={70} />
     </>
   );
 }

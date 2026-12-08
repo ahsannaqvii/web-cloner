@@ -83,7 +83,7 @@ function Bento({ section }: { section: BentoSection }) {
   );
 }
 
-/** Logo name from "/sites/cuberto/services/<name>.<hash>.svg" → "<name>". */
+/** Logo name from "/cuberto/services/<name>.<hash>.svg" → "<name>". */
 const logoName = (src: string) => src.split("/").pop()!.split(".")[0];
 
 function SectionBlock({ section, next }: { section: ServiceSection; next?: ServiceSection }) {

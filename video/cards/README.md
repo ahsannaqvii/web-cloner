@@ -32,14 +32,14 @@ so the card's still and its video line up when hover starts.
 cd video/cards
 npm install
 npm run studio            # live preview
-npm run build:inspection  # -> public/sites/infeniti/projects/quality-inspection.{mp4,jpg}
-npm run build:driving     # -> public/sites/infeniti/projects/driving-practice.{mp4,jpg}
-npm run build:zehenify    # -> public/sites/infeniti/projects/mental-health.{mp4,jpg}
-npm run build:padel       # -> public/sites/infeniti/projects/padel-marketplace.{mp4,jpg}
-npm run build:services    # -> public/sites/infeniti/projects/services-marketplace.{mp4,jpg}
-npm run build:mvp         # -> public/sites/infeniti/banner/idea-to-mvp.{mp4,jpg}
-npm run build:automation  # -> public/sites/infeniti/banner/ai-automation.{mp4,jpg}
+npm run build:inspection  # -> public/infeniti/projects/quality-inspection.{mp4,jpg}
+npm run build:driving     # -> public/infeniti/projects/driving-practice.{mp4,jpg}
+npm run build:zehenify    # -> public/infeniti/projects/mental-health.{mp4,jpg}
+npm run build:padel       # -> public/infeniti/projects/padel-marketplace.{mp4,jpg}
+npm run build:services    # -> public/infeniti/projects/services-marketplace.{mp4,jpg}
+npm run build:mvp         # -> public/infeniti/banner/idea-to-mvp.{mp4,jpg}
+npm run build:automation  # -> public/infeniti/banner/ai-automation.{mp4,jpg}
 ```
 
-Cards point at these files via `media` in `src/components/sites/cuberto/content.ts`.
+Cards point at these files via `media` in `src/components/cuberto/content.ts`.
 This folder is excluded from the Next.js app's typecheck and lint.

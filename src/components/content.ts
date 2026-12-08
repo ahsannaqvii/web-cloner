@@ -14,7 +14,7 @@ export const ROUTES = {
   career: "/career",
 } as const;
 
-const A = "/sites/cuberto";
+const A = "/cuberto";
 
 /** Navbar "Services" dropdown: Infeniti's service names (pages in services/infeniti.ts). */
 export const services = [
@@ -75,7 +75,7 @@ export const logos = [
   "SFI",
   "ArtMill",
   "Karim & Co.",
-].map((name, i) => ({ name, src: `/sites/infeniti/clients/client-${i + 1}-dark.png`, href: undefined }));
+].map((name, i) => ({ name, src: `/infeniti/clients/client-${i + 1}-dark.png`, href: undefined }));
 
 type Project = { slug: string; caption: string; sm?: boolean; ext?: string; media?: string };
 
@@ -95,31 +95,31 @@ export const workColumns = [
     {
       slug: "puntopago",
       caption: "Enterprise quality inspection software for garment manufacturing",
-      media: "/sites/infeniti/projects/quality-inspection",
+      media: "/infeniti/projects/quality-inspection",
     },
     {
       slug: "sca",
       caption: "Mental health practice management software for therapists and psychologists",
-      media: "/sites/infeniti/projects/mental-health",
+      media: "/infeniti/projects/mental-health",
     },
     {
       slug: "flipaclip",
       caption: "On-demand services marketplace connecting skilled women with customers",
       sm: true,
-      media: "/sites/infeniti/projects/services-marketplace",
+      media: "/infeniti/projects/services-marketplace",
     },
   ],
   [
     {
       slug: "find",
       caption: "AI-powered driving test practice app with location-based mock sessions",
-      media: "/sites/infeniti/projects/driving-practice",
+      media: "/infeniti/projects/driving-practice",
     },
     {
       slug: "daoway",
       caption: "Online marketplace for buying and selling padel rackets",
       sm: true,
-      media: "/sites/infeniti/projects/padel-marketplace",
+      media: "/infeniti/projects/padel-marketplace",
     },
   ],
 ].map((col) => col.map(project));

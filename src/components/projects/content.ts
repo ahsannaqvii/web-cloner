@@ -1,6 +1,6 @@
 import { ROUTES } from "../content";
 
-const A = "/sites/infeniti/projects";
+const A = "/infeniti/projects";
 
 /**
  * infeniti.io/work projects, in its order. Names from infeniti.io; captions are the ones the

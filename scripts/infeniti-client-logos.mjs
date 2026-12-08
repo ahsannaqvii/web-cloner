@@ -5,7 +5,7 @@
 import sharp from "sharp";
 // @TODO: remove later
 
-const dir = "public/sites/infeniti/clients";
+const dir = "public/infeniti/clients";
 const [W, H, MAX_W, MAX_H] = [600, 252, 440, 124];
 
 for (let i = 1; i <= 9; i++) {

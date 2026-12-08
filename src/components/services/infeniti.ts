@@ -1,7 +1,7 @@
 import { ROUTES } from "../content";
 import type { Service, ServiceSection } from "./content";
 
-const A = "/sites/cuberto/services";
+const A = "/cuberto/services";
 
 /**
  * Infeniti's four services (infeniti.io/service/<slug>), served at the existing local slugs so

@@ -31,7 +31,7 @@ All text is Cuberto's real copy:
 
 Every asset was downloaded from cuberto.com.
 
-`public/sites/cuberto/` holds the homepage assets:
+`public/cuberto/` holds the homepage assets:
 
 - Showreel video.
 - 5 feature backgrounds.
@@ -43,7 +43,7 @@ Every asset was downloaded from cuberto.com.
 - The Suisse Intl regular and medium web fonts.
 
 The About page's Cuberto photos, video and partner logos have been removed. It now uses six
-team and office photos from infeniti.io in `public/sites/infeniti/about/` (single resolution).
+team and office photos from infeniti.io in `public/infeniti/about/` (single resolution).
 
 - The long-arrow cursor icon, from `/assets/sprites/svgsprites.svg`, inlined in `Cursor.tsx`.
 
@@ -69,7 +69,7 @@ Changed:
   - "Why Infeniti" has the 85+/40+/05/08/08+ tiles.
 - **Testimonials:** Infeniti's 5 client quotes, each signed with name and role instead of a company logo. Roles are verbatim from infeniti.io.
 - **FAQ:** the 6 questions from infeniti.io/service (verbatim), plus "What services does Infeniti provide?" (answer written from the site's service copy) and the earlier "Can you help launch an MVP quickly?" entry, kept unchanged.
-- **Logo:** the navbar shows Infeniti's logo (`public/sites/infeniti/`, trimmed from the files in commit `9dbce2d`): dark lettering normally, white lettering over the black service-page intros.
+- **Logo:** the navbar shows Infeniti's logo (`public/infeniti/`, trimmed from the files in commit `9dbce2d`): dark lettering normally, white lettering over the black service-page intros.
 - **Client logos:** the 9 logos on infeniti.io (the site's counter says 40+ clients). The originals are white, so `scripts/infeniti-client-logos.mjs` makes black versions; the grid is 3 columns on desktop.
 - **Selected work captions:** five cards remain (the other five were removed at the user's request); their text changed, to Infeniti's five keyword-focused captions (Artic Audit, Routify, Zehenify, Padel Bazaar, FindHer, in that order). Images, videos, layout and links are still Cuberto's (user decision).
 - **Removed:** the Insights (blog) section, along with its posts and images.
@@ -120,7 +120,7 @@ Brand Identity (`/services/brand-identity/`) was not requested, and its links st
 
 How the pages are built:
 
-- `scripts/cuberto-services.py` (since removed) parsed the pages into `services/services.json` (also removed; the pages now use Infeniti content) and saved their images to `public/sites/cuberto/services/`.
+- `scripts/cuberto-services.py` (since removed) parsed the pages into `services/services.json` (also removed; the pages now use Infeniti content) and saved their images to `public/cuberto/services/`.
 - `services/ServicePage.tsx` renders the data.
 
 Homepage components reused, now configurable:
@@ -201,7 +201,7 @@ How the pages are built:
 - Case-only parts are in `cases/Case.module.css`: tophead details, preview label, overview links and tiles, split sizes and captions, and the reel.
 - The route pre-renders all 22 slugs with `generateStaticParams`. `dynamicParams = false` makes any other slug a 404.
 
-Media: 426 files (141 MB) in `public/sites/cuberto/cases/<slug>/`, at the base resolution only. The source's `@1.5x` images (screens 1600px and wider) and `@2x` split images (retina) were not downloaded. Three source files had cache-busting query strings in their names, and daoway's `main.jpg` is really a PNG; these were saved as `main.png`, `screenshot/1.png` and `screenshot/4.mp4`.
+Media: 426 files (141 MB) in `public/cuberto/cases/<slug>/`, at the base resolution only. The source's `@1.5x` images (screens 1600px and wider) and `@2x` split images (retina) were not downloaded. Three source files had cache-busting query strings in their names, and daoway's `main.jpg` is really a PNG; these were saved as `main.png`, `screenshot/1.png` and `screenshot/4.mp4`.
 
 Next-project reel, from the source's Reeller setup:
 
@@ -224,7 +224,7 @@ Also changed:
 
 ## Projects page
 
-Source structure: an EntrylistSection (an "Our projects" heading, an intro line, 4 filter tabs and 22 project cards), then the shared Outro and Footer. The card list in `projects/content.ts` was generated from the source markup: names, captions, categories (`web`, `app`, `branding`) and the one `object-position` override (Kelvin Zero). Covers are in `public/sites/cuberto/projects/covers/` at 1x and 2x. Some of the source's `.jpg` URLs actually serve PNG data, so those files are saved as `.png`.
+Source structure: an EntrylistSection (an "Our projects" heading, an intro line, 4 filter tabs and 22 project cards), then the shared Outro and Footer. The card list in `projects/content.ts` was generated from the source markup: names, captions, categories (`web`, `app`, `branding`) and the one `object-position` override (Kelvin Zero). Covers are in `public/cuberto/projects/covers/` at 1x and 2x. Some of the source's `.jpg` URLs actually serve PNG data, so those files are saved as `.png`.
 
 The Projects page also loads Suisse Intl bold (700, for the project names). Semibold (600) was added to the layout too; the About page's small buttons use it.
 

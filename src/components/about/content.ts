@@ -1,5 +1,5 @@
 /** Team and office photos from infeniti.io (about, home and career pages). */
-const A = "/sites/infeniti/about";
+const A = "/infeniti/about";
 
 export const media = {
   hero: `${A}/team-lounge.jpg`,

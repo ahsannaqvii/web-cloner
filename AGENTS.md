@@ -50,7 +50,7 @@ src/
   types/            # TypeScript interfaces
   hooks/            # Custom React hooks
 public/
-  sites/<site>/     # Source-specific images, fonts, video, and other assets
+  <site>/           # Source-specific images, fonts, video, and other assets
 docs/
   research/<site>/  # Page brief, asset map, and inspection evidence
   design-references/ # Screenshots and visual references
