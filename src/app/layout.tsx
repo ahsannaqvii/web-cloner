@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { PageTransition } from "@/components/sites/cuberto/PageTransition";
-import s from "@/components/sites/cuberto/page.module.css";
+import { PageTransition } from "@/components/PageTransition";
+import s from "@/components/page.module.css";
 import "./globals.css";
 
 // Cuberto's Suisse Intl files — placeholders until the project's own fonts replace them.

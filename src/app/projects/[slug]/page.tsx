@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CaseStudy } from "@/components/sites/cuberto/cases/CaseStudy";
-import { cases, getCase } from "@/components/sites/cuberto/cases/content";
-import { Cursor } from "@/components/sites/cuberto/Cursor";
-import { Navbar } from "@/components/sites/cuberto/Navbar";
-import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
+import { CaseStudy } from "@/components/cases/CaseStudy";
+import { cases, getCase } from "@/components/cases/content";
+import { Cursor } from "@/components/Cursor";
+import { Navbar } from "@/components/Navbar";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 type Props = { params: Promise<{ slug: string }> };
 

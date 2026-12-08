@@ -1,4 +1,4 @@
-"""Turn downloaded cuberto.com/projects/<slug>/ pages into src/components/sites/cuberto/cases/cases.json.
+"""Turn downloaded cuberto.com/projects/<slug>/ pages into src/components/cases/cases.json.
 
 Usage: python3 scripts/cuberto-cases.py <dir-with-slug.html-files>
 
@@ -287,9 +287,9 @@ def parse(path):
 
 if __name__ == "__main__":
     src = sys.argv[1]
-    order = re.findall(r'slug: "([a-z]+)"', open("src/components/sites/cuberto/projects/content.ts").read())
+    order = re.findall(r'slug: "([a-z]+)"', open("src/components/projects/content.ts").read())
     cases = [parse(os.path.join(src, f"{s}.html")) for s in order]
-    out = "src/components/sites/cuberto/cases/cases.json"
+    out = "src/components/cases/cases.json"
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump(cases, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(cases)} cases, {sum(len(c['sections']) for c in cases)} sections -> {out}")

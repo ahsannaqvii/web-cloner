@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Cursor } from "@/components/sites/cuberto/Cursor";
-import { Footer, Outro } from "@/components/sites/cuberto/Footer";
-import { Navbar } from "@/components/sites/cuberto/Navbar";
-import { Projects } from "@/components/sites/cuberto/projects/Projects";
-import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
+import { Cursor } from "@/components/Cursor";
+import { Footer, Outro } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { Projects } from "@/components/projects/Projects";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "Work - Building Software Around Your Business",

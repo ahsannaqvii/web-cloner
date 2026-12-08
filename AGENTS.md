@@ -44,9 +44,7 @@ A reusable template for reverse-engineering any website into a clean, modern Nex
 ```
 src/
   app/              # Next.js routes
-  components/       # React components
-    ui/             # shadcn/ui primitives
-    sites/<site>/   # Source-specific components, including extracted SVGs
+  components/       # Site components (one folder per page area: about/, careers/, services/...)
   lib/
     utils.ts        # cn() utility (shadcn)
   types/            # TypeScript interfaces

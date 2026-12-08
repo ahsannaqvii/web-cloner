@@ -50,7 +50,7 @@
   --ring: var(--brand);
   --radius: 0.625rem;
 
-  /* Component colours, used by the stylesheets in components/sites. */
+  /* Component colours, used by the component stylesheets. */
   --c-ink: var(--ink); /* dark surfaces, text on light */
   --c-paper: var(--paper); /* light surfaces, text on dark */
   --c-tile: var(--surface); /* soft cards */

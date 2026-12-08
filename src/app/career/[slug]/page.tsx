@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { JobPage } from "@/components/sites/cuberto/careers/JobPage";
-import { getJob, jobs } from "@/components/sites/cuberto/careers/content";
-import { Cursor } from "@/components/sites/cuberto/Cursor";
-import { Navbar } from "@/components/sites/cuberto/Navbar";
-import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
+import { JobPage } from "@/components/careers/JobPage";
+import { getJob, jobs } from "@/components/careers/content";
+import { Cursor } from "@/components/Cursor";
+import { Navbar } from "@/components/Navbar";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 type Props = { params: Promise<{ slug: string }> };
 

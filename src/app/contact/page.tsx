@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/sites/cuberto/contact/ContactForm";
-import { Cursor } from "@/components/sites/cuberto/Cursor";
-import { Footer } from "@/components/sites/cuberto/Footer";
-import { Navbar } from "@/components/sites/cuberto/Navbar";
-import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
+import { ContactForm } from "@/components/contact/ContactForm";
+import { Cursor } from "@/components/Cursor";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "Contact - Building Software Around Your Business",

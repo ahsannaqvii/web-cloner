@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Careers } from "@/components/sites/cuberto/careers/Careers";
-import { Cursor } from "@/components/sites/cuberto/Cursor";
-import { Navbar } from "@/components/sites/cuberto/Navbar";
-import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
+import { Careers } from "@/components/careers/Careers";
+import { Cursor } from "@/components/Cursor";
+import { Navbar } from "@/components/Navbar";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "Careers - Build Your Best Career with Infeniti",

@@ -2,17 +2,17 @@
 
 | Source                                                                                                            | Local              | Files                                                                         |
 | ----------------------------------------------------------------------------------------------------------------- | ------------------ | ----------------------------------------------------------------------------- |
-| https://cuberto.com/                                                                                              | `/`                | `src/app/page.tsx`, `src/components/sites/cuberto/*`                          |
-| https://cuberto.com/about/                                                                                        | `/about`           | `src/app/about/page.tsx`, `src/components/sites/cuberto/about/*`              |
-| https://cuberto.com/projects/                                                                                     | `/projects`        | `src/app/projects/page.tsx`, `src/components/sites/cuberto/projects/*`        |
-| https://cuberto.com/projects/<slug>/ (22 case studies)                                                            | `/projects/<slug>` | `src/app/projects/[slug]/page.tsx`, `src/components/sites/cuberto/cases/*`    |
-| https://cuberto.com/services/<slug>/ (product-design, web-design-development, ux-ui-design, creative-development) | `/services/<slug>` | `src/app/services/[slug]/page.tsx`, `src/components/sites/cuberto/services/*` |
+| https://cuberto.com/                                                                                              | `/`                | `src/app/page.tsx`, `src/components/*`                          |
+| https://cuberto.com/about/                                                                                        | `/about`           | `src/app/about/page.tsx`, `src/components/about/*`              |
+| https://cuberto.com/projects/                                                                                     | `/projects`        | `src/app/projects/page.tsx`, `src/components/projects/*`        |
+| https://cuberto.com/projects/<slug>/ (22 case studies)                                                            | `/projects/<slug>` | `src/app/projects/[slug]/page.tsx`, `src/components/cases/*`    |
+| https://cuberto.com/services/<slug>/ (product-design, web-design-development, ux-ui-design, creative-development) | `/services/<slug>` | `src/app/services/[slug]/page.tsx`, `src/components/services/*` |
 
 The clone is the whole site, served from the root. The earlier Infeniti homepage was removed on 2026-11-30 and is still in the git history. Pages set `noindex`.
 
 The root layout (`src/app/layout.tsx`) loads Suisse Intl, sets the metadata, wraps every page in `page.module.css` and mounts the page transition.
 
-Shared across pages (`src/components/sites/cuberto/`):
+Shared across pages (`src/components/`):
 
 - Navbar: marks the current page with an underline.
 - Cursor: includes a `data-cursor="next"` long-arrow mode.

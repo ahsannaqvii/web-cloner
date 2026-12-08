@@ -2,7 +2,7 @@
 
 Content from https://www.infeniti.io/service (captured 2026-12-07), laid out with the local
 Cuberto service-page sections (`ServicePage`). Data lives in
-`src/components/sites/cuberto/services/overview.ts`.
+`src/components/services/overview.ts`.
 
 | infeniti.io section | Local section | Notes |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Images are Cuberto's service artwork (bento illustrations, process backgrounds, 
 | /service/ai-solutions-and-automations | /services/creative-development |
 
 Local slugs are the earlier Cuberto ones, kept so existing links work. Content is in
-`src/components/sites/cuberto/services/infeniti.ts`. Each page: `intro` (title + "What We Deliver"),
+`src/components/services/infeniti.ts`. Each page: `intro` (title + "What We Deliver"),
 `overview` ("Our Vision", like Cuberto's "Why Cuberto"), `feature` (the other three services with
 "View Service" links), `outro`. Dropped: the "What We Deliver" label, the "Solutions Tailored…"
 subheading, "/projects done" counts. Cuberto's logo reel, case studies, testimonials, process,
