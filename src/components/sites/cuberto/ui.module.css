@@ -268,7 +268,7 @@
   height: 5rem;
   overflow: hidden;
   border-radius: 50%;
-  color: #fff;
+  color: var(--c-paper);
 }
 
 @media (width >= 768px) {

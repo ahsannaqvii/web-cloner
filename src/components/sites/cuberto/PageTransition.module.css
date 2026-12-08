@@ -27,7 +27,7 @@
 .fill {
   position: absolute;
   inset: 0;
-  background: #fff;
+  background: var(--c-paper);
   transform: scaleY(0);
   transform-origin: bottom;
 }

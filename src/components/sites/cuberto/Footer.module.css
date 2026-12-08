@@ -30,6 +30,7 @@
   object-fit: cover;
   object-position: top center;
   filter: var(--c-art-filter);
+  mix-blend-mode: lighten; /* the art's black becomes the section's own dark */
 }
 
 .outroContent {

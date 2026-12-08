@@ -9,8 +9,8 @@
   justify-content: center;
   height: 100vh;
   min-height: 69.2rem;
-  color: #fff;
-  background: #000;
+  color: var(--c-paper);
+  background: var(--c-ink);
 }
 
 @media (width >= 768px) {
@@ -39,6 +39,8 @@
   height: 100%;
   object-fit: cover;
   object-position: right center;
+  filter: var(--c-art-filter);
+  mix-blend-mode: lighten;
 }
 
 @media (width >= 768px) {
@@ -150,7 +152,7 @@
   flex-direction: column;
   justify-content: space-between;
   border-radius: 0.8rem;
-  background: #f1f3fa;
+  background: var(--c-tile);
   /* Scale from .8 and fade in, 2s expo.out, 0.2s apart. */
   opacity: 0;
   scale: 0.8;
@@ -200,6 +202,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center bottom;
+  filter: var(--c-illustration-filter);
 }
 
 /* Linked cards (the /services overview): artwork eases up on hover. */
@@ -265,7 +268,7 @@
 @media (width >= 768px) {
   .stacked {
     padding: 15rem 0;
-    color: #fff;
+    color: var(--c-paper);
   }
 
   .stackedFill {
@@ -273,7 +276,7 @@
     inset: 0;
     bottom: -8rem;
     border-radius: 8rem 8rem 0 0;
-    background: #000;
+    background: var(--c-ink);
   }
 }
 
@@ -311,7 +314,7 @@
 .stackedItem {
   overflow: hidden;
   border-radius: 0.8rem;
-  background: #000;
+  background: var(--c-ink);
 }
 
 @media (width >= 768px) {
@@ -326,8 +329,8 @@
   position: relative;
   display: grid;
   padding: 1rem;
-  color: #fff;
-  background: #43494c;
+  color: var(--c-paper);
+  background: #2b2b2b;
 }
 
 @media (width >= 768px) {
@@ -382,7 +385,7 @@
   min-width: 0.7rem;
   height: 0.7rem;
   border-radius: 50%;
-  background: #fff;
+  background: var(--brand);
   opacity: 0.2;
 }
 
@@ -431,7 +434,7 @@
     position: absolute;
     inset: 0;
     border-radius: 8rem 8rem 0 0;
-    background: #fff;
+    background: var(--c-paper);
   }
 }
 
@@ -459,8 +462,8 @@
   overflow: hidden;
   padding: 3rem;
   border-radius: 2rem;
-  color: #fff;
-  background: #000;
+  color: var(--c-paper);
+  background: var(--c-ink);
   /* Rises 70px and fades in as it enters. */
   opacity: 0;
   translate: 0 70px;
@@ -800,7 +803,7 @@
   border: none;
   outline: none;
   background: none;
-  color: #000;
+  color: var(--c-ink);
   opacity: 0;
   transition:
     opacity 0.6s,
@@ -828,7 +831,7 @@
   inset: 0;
   display: flex;
   align-items: center;
-  background: #fff;
+  background: var(--c-paper);
   clip-path: inset(100% 0 0);
   transition: clip-path 0.6s;
 }

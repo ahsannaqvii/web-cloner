@@ -18,9 +18,9 @@ const suisse = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Cuberto | Digital Design & Development Agency",
+  title: "Infeniti - Custom Software & AI Development Company",
   description:
-    "We design and build digital products, brands and websites for companies ready to move beyond the ordinary.",
+    "We design and build web apps, SaaS products and AI automations for businesses ready to outgrow off-the-shelf tools.",
   robots: { index: false, follow: false },
 };
 

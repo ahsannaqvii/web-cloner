@@ -8,14 +8,14 @@ import { Top } from "@/components/sites/cuberto/Top";
 import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
 
 export const metadata: Metadata = {
-  title: "Infeniti - Building Software Around Your Business",
-  description: "Custom software for businesses that have outgrown off-the-shelf solutions.",
+  title: "Infeniti - Custom Software & AI Development Company",
+  description:
+    "We design and build web apps, SaaS products and AI automations for businesses ready to outgrow off-the-shelf tools.",
 };
 
 export default function Home() {
   return (
-    // Infeniti's brand colours, on the homepage only for now (see .theme-infeniti in globals.css).
-    <div className="theme-infeniti">
+    <>
       <SmoothScroll />
       <Cursor />
       <Navbar />
@@ -25,6 +25,6 @@ export default function Home() {
         <Middle />
         <Bottom />
       </main>
-    </div>
+    </>
   );
 }

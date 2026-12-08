@@ -163,7 +163,7 @@
   width: 100%;
   height: 100%;
   border-radius: 50% 50% 0 0;
-  background: #000;
+  background: var(--brand);
   transform: translateY(101%);
   transition:
     transform 0.5s cubic-bezier(0.4, 0, 0, 1),
@@ -183,7 +183,7 @@
 }
 
 .chip input:checked ~ .box .chipTitle {
-  color: #fff;
+  color: var(--c-ink);
 }
 
 /* ---------- Full-size underline fields ---------- */

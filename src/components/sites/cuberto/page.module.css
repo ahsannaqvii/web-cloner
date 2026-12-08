@@ -1,20 +1,9 @@
-/* Site-wide palette and type (wraps every page in the root layout). */
+/* Site-wide type and base colours (wraps every page in the root layout). */
 .page {
-  --c-black: #000;
-  --c-white: #fff;
-  --c-tile: #f1f3fa;
-  --c-mint: #e3f5f3;
-  --c-feature: #eee;
-
   position: relative;
   min-height: 100vh;
-  color: var(--c-black);
-  background: var(--c-white);
+  color: var(--c-ink);
+  background: var(--c-paper);
   font-family: var(--font-suisse), "Suisse Intl", sans-serif;
   font-size: 1.4rem;
-}
-
-.page ::selection {
-  color: #fff;
-  background: #494949;
 }

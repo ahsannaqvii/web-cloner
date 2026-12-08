@@ -579,7 +579,7 @@
 }
 
 .authorName b {
-  color: #000;
+  color: var(--c-ink);
   font-weight: 400;
 }
 
@@ -618,7 +618,7 @@
 }
 
 .inverse {
-  color: #fff;
+  color: var(--c-paper);
 }
 
 .summaryFill {
@@ -646,11 +646,11 @@
 .fill {
   position: absolute;
   inset: 0;
-  background: #fff;
+  background: var(--c-paper);
 }
 
 .inverse .fill {
-  background: #000;
+  background: var(--c-ink);
 }
 
 @media (width >= 768px) {

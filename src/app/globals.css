@@ -25,11 +25,11 @@
 }
 
 :root {
-  /* Site palette (Cuberto's black on white, with its tile greys). */
-  --brand: #000;
-  --ink: #000;
-  --paper: #fff;
-  --surface: #f1f3fa;
+  /* Infeniti's brand palette, used across the whole site. */
+  --brand: #a2cf36;
+  --ink: #191919;
+  --paper: #f8f8f8;
+  --surface: #ededed;
   --line: rgb(0 0 0 / 0.1);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -40,9 +40,9 @@
   --background: var(--paper);
   --foreground: var(--ink);
   --primary: var(--brand);
-  --primary-foreground: var(--paper);
+  --primary-foreground: var(--ink);
   --accent: var(--brand);
-  --accent-foreground: var(--paper);
+  --accent-foreground: var(--ink);
   --muted: var(--surface);
   --muted-foreground: oklch(0.45 0 0);
   --border: var(--line);
@@ -50,43 +50,19 @@
   --ring: var(--brand);
   --radius: 0.625rem;
 
-  /* Component colours (Cuberto's by default). .theme-infeniti swaps them for Infeniti's. */
-  --c-ink: #000; /* dark surfaces, text on light */
-  --c-paper: #fff; /* light surfaces, text on dark */
-  --c-tile: #f1f3fa; /* soft cards */
-  --c-tile-alt: #e3f5f3; /* alternate cards */
-  --c-fade: #eee; /* feature cards before they darken */
-  --c-btn-bg: #000; /* filled buttons */
-  --c-btn-fg: #fff;
-  --c-quote: #000; /* testimonial quote mark */
-  --c-quote-alpha: 0.1;
-  --c-art-filter: none; /* Cuberto's purple artwork (feature cards, closing banner) */
-}
-
-/* Infeniti brand colours (homepage only for now). */
-.theme-infeniti {
-  --c-ink: #191919;
-  --c-paper: #f8f8f8;
-  --c-tile: #ededed;
-  --c-tile-alt: #e9f1d5; /* #a2cf36 at 18% on #f8f8f8 */
-  --c-fade: #ececec;
-  --c-btn-bg: #a2cf36;
-  --c-btn-fg: #191919;
-  --c-quote: #a2cf36;
+  /* Component colours, used by the stylesheets in components/sites. */
+  --c-ink: var(--ink); /* dark surfaces, text on light */
+  --c-paper: var(--paper); /* light surfaces, text on dark */
+  --c-tile: var(--surface); /* soft cards */
+  --c-tile-alt: #e9f1d5; /* alternate cards: primary at 18% on paper */
+  --c-fade: #ececec; /* feature cards before they darken */
+  --c-btn-bg: var(--brand); /* filled buttons */
+  --c-btn-fg: var(--ink);
+  --c-quote: var(--brand); /* testimonial quote mark */
   --c-quote-alpha: 1;
+  /* Recolour the placeholder artwork: purple on black (hero and card art), teal (illustrations). */
   --c-art-filter: hue-rotate(195deg) saturate(1.4);
-
-  color: var(--c-ink);
-  background: var(--c-paper);
-}
-
-.theme-infeniti ::selection {
-  color: #191919;
-  background: #a2cf36;
-}
-
-body:has(.theme-infeniti) {
-  background: #f8f8f8;
+  --c-illustration-filter: hue-rotate(-85deg) saturate(1.5);
 }
 
 /* Cuberto's fluid rem scale: 1rem = 10px at 375px, .625vw on desktop, capped at 10px from 1600px. */
@@ -135,8 +111,8 @@ body {
 }
 
 ::selection {
-  color: #fff;
-  background: #494949;
+  color: var(--ink);
+  background: var(--brand);
 }
 
 *,
@@ -171,10 +147,19 @@ img {
 }
 
 @media (pointer: fine) {
-  html.has-cursor,
-  html.has-cursor a,
-  html.has-cursor button,
-  html.has-cursor summary {
+  /* The custom circle (Cursor.tsx) replaces the arrow everywhere... */
+  html.has-cursor {
+    cursor: none;
+  }
+
+  /* ...and links and buttons show the hand pointer as well, under the growing circle. Elements
+     with their own cursor glyph (data-cursor: arrow, carousel, media) keep it hidden. */
+  html.has-cursor :is(a, button, summary, [role="button"]) {
+    cursor: pointer;
+  }
+
+  html.has-cursor [data-cursor],
+  html.has-cursor [data-cursor] * {
     cursor: none;
   }
 }

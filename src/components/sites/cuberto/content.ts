@@ -32,8 +32,9 @@ export const navLinks = [
 
 /** Homepage copy from infeniti.io (sections whose text is tied to images keep Cuberto's for now). */
 export const home = {
-  title: "Software Built Around Your Business",
-  intro: "Custom software for businesses that have outgrown off-the-shelf solutions.",
+  title: "Custom software & AI development company",
+  intro:
+    "We design and build web apps, SaaS products and AI automations for businesses ready to outgrow off-the-shelf tools.",
   aboutCaption: "About Infeniti",
   about:
     "Infeniti builds custom enterprise software for complex businesses that have outgrown standard solutions. Combining product thinking, engineering, and business understanding, we create technology designed around your operations and built for long-term growth.",
