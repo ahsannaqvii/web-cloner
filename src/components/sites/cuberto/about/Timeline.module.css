@@ -1,0 +1,233 @@
+/* History timeline (after infeniti.io/about's "The Root of Our Success" section). */
+.section {
+  position: relative;
+  padding: 12rem 0 14rem;
+  color: var(--c-ink);
+  background: var(--c-paper);
+}
+
+@media (width >= 768px) {
+  .section {
+    padding: 20rem 0 24rem;
+  }
+}
+
+/* ---------- Heading ---------- */
+.head {
+  text-align: center;
+}
+
+.title {
+  max-width: 110rem;
+  margin: 0 auto;
+  font-size: 4.2rem;
+  font-weight: 500;
+  line-height: 105%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@media (width >= 768px) {
+  .title {
+    font-size: 8rem;
+  }
+}
+
+/* ---------- Track ---------- */
+.track {
+  position: relative;
+  margin-top: 8rem;
+}
+
+@media (width >= 768px) {
+  .track {
+    margin-top: 16rem;
+  }
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lineBase,
+.lineDrawn {
+  fill: none;
+  stroke-width: 2;
+}
+
+.lineBase {
+  stroke: rgb(25 25 25 / 0.12);
+}
+
+.lineDrawn {
+  stroke: var(--brand);
+}
+
+/* Dot on the line beside each year, with its number. */
+.dot {
+  position: absolute;
+  z-index: 1;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: -0.7rem 0 0 -0.7rem;
+  border-radius: 50%;
+  background: #d4d4d4;
+  transition:
+    background 0.5s,
+    box-shadow 0.5s,
+    transform 0.6s var(--ease-out-expo);
+}
+
+.dotOn {
+  background: var(--brand);
+  box-shadow: 0 0 0 0.6rem rgb(162 207 54 / 0.18);
+  transform: scale(1.15);
+}
+
+.num {
+  position: absolute;
+  top: 2.4rem;
+  left: 50%;
+  font-size: 1.4rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: rgb(25 25 25 / 0.35);
+  transform: translateX(-50%);
+  transition: color 0.5s;
+}
+
+.dotOn .num {
+  color: var(--c-ink);
+}
+
+/* ---------- Milestones ---------- */
+.items {
+  display: grid;
+  gap: 8rem;
+  margin: 0;
+  padding: 0 0 0 5rem;
+  list-style: none;
+}
+
+@media (width >= 768px) {
+  .items {
+    gap: 4rem;
+    padding: 0;
+  }
+}
+
+.item {
+  max-width: 48rem;
+}
+
+@media (width >= 768px) {
+  /* Odd milestones sit right of the line, even ones left; each a step lower than the last. */
+  .item {
+    width: 40%;
+    margin-left: auto;
+    padding-left: 4rem;
+  }
+
+  .itemLeft {
+    margin-left: 0;
+    padding: 0 4rem 0 0;
+    text-align: right;
+  }
+}
+
+.year,
+.itemTitle,
+.text {
+  transition:
+    opacity 0.6s,
+    color 0.6s;
+}
+
+.year {
+  display: block;
+  font-size: 7rem;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: -0.03em;
+  opacity: 0.2;
+}
+
+@media (width >= 768px) {
+  .year {
+    font-size: 12rem;
+  }
+}
+
+.itemTitle {
+  margin: 2rem 0 0;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 120%;
+  opacity: 0.4;
+}
+
+.text {
+  margin: 1.2rem 0 0;
+  font-size: 1.8rem;
+  line-height: 140%;
+  color: rgb(25 25 25 / 0.4);
+}
+
+@media (width >= 768px) {
+  .text {
+    font-size: 2rem;
+  }
+}
+
+.itemTitle + .text {
+  margin-top: 1rem;
+}
+
+.year:only-child,
+.year + .text {
+  margin-top: 0;
+}
+
+.year + .text {
+  margin-top: 2rem;
+}
+
+.itemOn .year,
+.itemOn .itemTitle {
+  opacity: 1;
+}
+
+.itemOn .text {
+  color: rgb(25 25 25 / 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .year,
+  .itemTitle,
+  .text {
+    transition: none;
+  }
+}
+
+/* Glowing head that rides the tip of the drawn line. */
+.tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem 0 0 -0.5rem;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow:
+    0 0 0 0.5rem rgb(162 207 54 / 0.2),
+    0 0 2.4rem 0.6rem rgb(162 207 54 / 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}

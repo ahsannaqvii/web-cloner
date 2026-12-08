@@ -9,6 +9,7 @@ import { copy, counters, media, pillars, process, splitshows, timeline } from ".
 import { FeedbackCarousel } from "./FeedbackCarousel";
 import { BenefitIcon } from "./icons";
 import { Parallax } from "./Parallax";
+import { Timeline } from "./Timeline";
 import { Caption, DrawDivider, Header, Preview, SummaryList } from "./parts";
 import s from "./About.module.css";
 
@@ -46,7 +47,9 @@ export function About() {
       <section className={s.tophead}>
         <Container>
           <SplitReveal as="h1" className={s.title}>
-            {copy.title}
+            {copy.title[0]}
+            <br />
+            {copy.title[1]}
           </SplitReveal>
         </Container>
       </section>
@@ -78,8 +81,12 @@ export function About() {
           <Header className={s.header}>{copy.pillarsHeader}</Header>
           <DrawDivider className={s.divider} />
           <div className={s.grid}>
-            <div className={s.left}>
-              <Caption>{copy.pillarsHeader2}</Caption>
+            <div className={cn(s.left, s.leftStrong)}>
+              <Caption>
+                {copy.pillarsHeader2[0]}
+                <br />
+                {copy.pillarsHeader2[1]}
+              </Caption>
             </div>
             <div className={s.right}>
               <SplitReveal className={s.text}>
@@ -139,40 +146,7 @@ export function About() {
         }))}
       />
 
-      <section className={cn(s.summary, s.summaryFill)} id="history">
-        <div className={s.fill} aria-hidden />
-        <div className={s.summaryContent}>
-          <Container size="lg">
-            <Header className={s.summaryHeader} stagger={0.2}>
-              {copy.historyHeader}
-            </Header>
-            <DrawDivider className={s.summaryDivider} />
-            <div className={cn(s.summaryGrid, s.compact)}>
-              <div className={s.summaryLeft}>
-                <div className={s.summaryCaption}>
-                  <h3>{copy.historyHeader}</h3>
-                </div>
-              </div>
-              <div className={s.summaryRight}>
-                <div className={s.info}>
-                  <SplitReveal className={s.summaryText}>
-                    {timeline.map((t) => (
-                      <p key={t.year}>
-                        <b>
-                          {t.year}
-                          {t.title ? ` · ${t.title}` : ""}
-                        </b>
-                        <br />
-                        {t.text}
-                      </p>
-                    ))}
-                  </SplitReveal>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </div>
-      </section>
+      <Timeline title={copy.historyTitle} items={timeline} />
 
       <Outro />
       <Footer />

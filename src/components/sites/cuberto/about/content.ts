@@ -22,22 +22,22 @@ export const splitshows: [SplitImage, SplitImage][] = [
 
 /** About page copy, from infeniti.io/about. */
 export const copy = {
-  title: "More Than Software. A Partner in the Product.",
+  title: ["Business", "meets engineering"],
   aboutCaption: "About Infeniti",
   about:
     "At Infeniti, we build custom enterprise software for complex businesses that have outgrown standard solutions. Combining product thinking, engineering, and business understanding, we create technology designed around your operations and built for long-term growth.",
-  pillarsHeader: "We believe software should move business forward.",
-  pillarsHeader2: "WE BUILD WITH PURPOSE. WE THINK BEYOND THE BRIEF.",
+  pillarsHeader: "We build what off-the-shelf can't.",
+  pillarsHeader2: ["WE BUILD WHAT", "OFF-THE-SHELF CAN'T"],
   processHeader: "How We Build Software Around Your Business.",
-  historyHeader: "Built Through the Work We Chose to Take On.",
+  historyTitle: "The Root of Our Success and Foundation We Stand On",
 };
 
 export const pillars = [
   {
-    text: "At Infeniti, we believe good software starts long before the first line of code. It starts with understanding the business, the people behind it, and the problems worth solving. We bring together business thinking, product strategy, and engineering to build solutions that make a meaningful difference to how organizations operate.",
+    text: "We build software to support your off-the-shelf needs. Infeniti is a team of product thinkers and engineers who dig into how your business really works before writing a single line of code. Web apps, SaaS products, AI automations: if it moves your business forward, we build it.",
   },
   {
-    text: "We don't believe in simply taking requirements and turning them into deliverables. We question assumptions, challenge conventional approaches, and look for better ways to solve problems. Every business has its own way of working, and its technology should reflect that. We take ownership of what we build, think beyond the immediate requirement, and approach every engagement as a long-term technical partnership.",
+    text: "Just taking orders? No, thanks. We question the brief, challenge the obvious and look for the better way. Every business runs differently, and its software should too. We own what we build, we stay for the long run, and we treat your product like it's our own. That's a promise.",
   },
 ];
 

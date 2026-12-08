@@ -201,7 +201,7 @@
 
 .divider {
   margin: 2rem 0 2.5rem;
-  color: rgb(0 0 0 / 0.2);
+  color: var(--c-ink);
 }
 
 @media (width >= 768px) {
@@ -884,4 +884,9 @@
   .draw svg {
     transform: none;
   }
+}
+
+/* Overview caption beside the pillars: pure black. */
+.leftStrong .caption h3 {
+  color: #000;
 }

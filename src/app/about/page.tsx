@@ -5,7 +5,7 @@ import { Navbar } from "@/components/sites/cuberto/Navbar";
 import { SmoothScroll } from "@/components/sites/cuberto/SmoothScroll";
 
 export const metadata: Metadata = {
-  title: "About - More Than Software. A Partner in the Product",
+  title: "About - Business Meets Engineering",
   description: "Technology partner building custom software around complex workflows",
 };
 
