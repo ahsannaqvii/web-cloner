@@ -8,14 +8,18 @@ import s from "./services/Service.module.css";
 
 /* Pieces shared by the contact page form and the service pages' quick contact form. */
 
-const MAX_BYTES = 25 * 1024 * 1024; // source: 25 MB in total
-const MAX_FILES = 10;
-
-export function useAttachments() {
+/** Contact forms: up to 10 files, 25 MB in total (the source's limits). Pass other limits for e.g. a résumé. */
+export function useAttachments({ maxMb = 25, maxFiles = 10 }: { maxMb?: number; maxFiles?: number } = {}) {
   const [files, setFiles] = useState<File[]>([]);
   const size = files.reduce((n, f) => n + f.size, 0);
   const error =
-    size > MAX_BYTES ? "Size limit has been exceeded (25 mb)" : files.length > MAX_FILES ? "Attach up to 10 files" : "";
+    size > maxMb * 1024 * 1024
+      ? `Size limit has been exceeded (${maxMb} mb)`
+      : files.length > maxFiles
+        ? maxFiles === 1
+          ? "Attach one file"
+          : `Attach up to ${maxFiles} files`
+        : "";
   return { files, setFiles, error };
 }
 
@@ -24,11 +28,18 @@ export function Attachments({
   setFiles,
   error,
   large = false,
+  single = false,
+  label = "Add attachment",
+  accept,
 }: {
   files: File[];
   setFiles: Dispatch<SetStateAction<File[]>>;
   error: string;
   large?: boolean;
+  /** One file only: a new pick replaces the old one. */
+  single?: boolean;
+  label?: string;
+  accept?: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
   return (
@@ -37,12 +48,13 @@ export function Attachments({
         ref={input}
         type="file"
         name="attachments"
-        multiple
-        aria-label="Attachment"
+        multiple={!single}
+        accept={accept}
+        aria-label={label}
         className={s.fileInput}
         onChange={(e) => {
           const picked = Array.from(e.currentTarget.files ?? []);
-          setFiles((prev) => [...prev, ...picked]);
+          setFiles((prev) => (single ? picked.slice(0, 1) : [...prev, ...picked]));
           e.currentTarget.value = "";
         }}
       />
@@ -53,7 +65,7 @@ export function Attachments({
             d="m15.43 11-1 1-4.81 4.84a4.57 4.57 0 0 1-6.46-6.46l7.75-7.75a2.74 2.74 0 1 1 3.87 3.88l-7.1 7.1a.92.92 0 0 1-1.29 0 .94.94 0 0 1 0-1.3l3.88-3.87.32-.32 1-1a.92.92 0 0 0-1.3-1.29l-1 1-.29.32L5.1 11A2.74 2.74 0 0 0 9 14.9l7.1-7.1a4.57 4.57 0 0 0-6.48-6.46L8.33 2.63 1.87 9.09a6.39 6.39 0 0 0 9 9l4.85-4.85 1-1a.92.92 0 0 0 0-1.3.91.91 0 0 0-1.29.06z"
           />
         </svg>
-        <span>Add attachment</span>
+        <span>{label}</span>
       </button>
       {files.length > 0 && (
         <span className={s.fileItems}>

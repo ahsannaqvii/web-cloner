@@ -19,6 +19,30 @@ export function DrawDivider({ className }: { className: string }) {
   );
 }
 
+export type SplitImage = { src: string; src2x?: string; sm: boolean };
+
+/** SplitshowSection: two photos side by side, the right one dropped lower; `sm` crops square. */
+export function Splitshow({ pair }: { pair: readonly [SplitImage, SplitImage] }) {
+  return (
+    <section className={s.splitshow}>
+      <Container size="lg">
+        <div className={s.splitItems}>
+          {pair.map((img, i) => (
+            <div key={img.src} className={cn(s.col, i === 1 && s.colRight)}>
+              <div className={cn(s.splitPreview, img.sm && s.splitSm)}>
+                <Parallax className={s.splitMedia} shownClassName={s.splitMediaShown}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.src} srcSet={img.src2x && `${img.src2x} 2x`} alt="" loading="lazy" />
+                </Parallax>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 /** PreviewSection: full-width rounded media with scroll parallax. `lg` crops taller on phones. */
 export function Preview({ lg, children, overlay }: { lg?: boolean; children: ReactNode; overlay?: ReactNode }) {
   return (

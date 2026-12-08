@@ -1,6 +1,6 @@
 export const ORIGIN = "https://cuberto.com";
 
-/** infeniti.io: only for pages with no local equivalent (careers, privacy policy). */
+/** infeniti.io: only for pages with no local equivalent (privacy policy). */
 export const INFENITI = "https://www.infeniti.io";
 export const CALENDLY = "https://calendly.com/infeniti-io/discovery-call";
 
@@ -11,6 +11,7 @@ export const ROUTES = {
   projects: "/projects",
   services: "/services",
   contact: "/contact",
+  career: "/career",
 } as const;
 
 const A = "/sites/cuberto";
@@ -27,7 +28,7 @@ export const services = [
 export const navLinks = [
   { title: "Projects", href: ROUTES.projects },
   { title: "About", href: ROUTES.about },
-  { title: "Careers", href: `${INFENITI}/career` },
+  { title: "Careers", href: ROUTES.career },
 ];
 
 /** Homepage copy from infeniti.io (sections whose text is tied to images keep Cuberto's for now). */
@@ -212,7 +213,7 @@ export const footerNav = [
   { title: "About", href: ROUTES.about },
   { title: "Projects", href: ROUTES.projects },
   { title: "Services", href: ROUTES.services },
-  { title: "Careers", href: `${INFENITI}/career` },
+  { title: "Careers", href: ROUTES.career },
   { title: "Contact", href: ROUTES.contact },
 ];
 

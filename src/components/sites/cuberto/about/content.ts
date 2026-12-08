@@ -6,7 +6,7 @@ export const media = {
   office: `${A}/meeting-room.jpg`,
 };
 
-type SplitImage = { src: string; src2x?: string; sm: boolean };
+import type { SplitImage } from "./parts";
 
 /** Two-column staggered photo pairs (SplitshowSection). `sm` = square crop, otherwise 1:1.248 portrait. */
 export const splitshows: [SplitImage, SplitImage][] = [

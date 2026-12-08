@@ -8,31 +8,9 @@ import { testimonials } from "../content";
 import { copy, counters, media, pillars, process, splitshows, timeline } from "./content";
 import { FeedbackCarousel } from "./FeedbackCarousel";
 import { BenefitIcon } from "./icons";
-import { Parallax } from "./Parallax";
 import { Timeline } from "./Timeline";
-import { Caption, DrawDivider, Header, Preview, SummaryList } from "./parts";
+import { Caption, DrawDivider, Header, Preview, Splitshow, SummaryList } from "./parts";
 import s from "./About.module.css";
-
-function Splitshow({ pair }: { pair: (typeof splitshows)[number] }) {
-  return (
-    <section className={s.splitshow}>
-      <Container size="lg">
-        <div className={s.splitItems}>
-          {pair.map((img, i) => (
-            <div key={img.src} className={cn(s.col, i === 1 && s.colRight)}>
-              <div className={cn(s.splitPreview, img.sm && s.splitSm)}>
-                <Parallax className={s.splitMedia} shownClassName={s.splitMediaShown}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.src} srcSet={img.src2x && `${img.src2x} 2x`} alt="" loading="lazy" />
-                </Parallax>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
 
 const feedback = testimonials.map((t) => ({
   name: t.name,
